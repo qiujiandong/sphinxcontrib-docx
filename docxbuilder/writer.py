@@ -74,8 +74,10 @@ def get_image_size(filename):
         # dpi information can be (xdpi, ydpi) or xydpi
         try:
             iter(dpi)
-        except StopIteration:
+        except TypeError:
             dpi = (dpi, dpi)
+        if dpi[0] <= 0 or dpi[1] <= 0:
+            raise RuntimeError('Image DPI must be positive')
         width = imageobj.size[0]
         height = imageobj.size[1]
         cmperin = 2.54
