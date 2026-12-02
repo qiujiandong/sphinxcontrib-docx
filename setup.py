@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import os
-from setuptools.command.build import build
+from setuptools.command.build_py import build_py
 from setuptools import setup
 
-class CustomBuild(build):
+class CustomBuild(build_py):
     def run(self):
         from create_style_file import create_style_file
         create_style_file()
@@ -47,6 +47,6 @@ setup(
         'Topic :: Documentation :: Sphinx',
     ],
     cmdclass={
-        'build': CustomBuild,
+        'build_py': CustomBuild,
     }
 )
