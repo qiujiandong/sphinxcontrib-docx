@@ -100,8 +100,9 @@ def convert_to_twip_size(size_with_unit, max_width):
     twipperin = 1440.0
     cmperin = 2.54
     twippercm = twipperin / cmperin
+    # shortcut: em/ex assume a 12pt font; read body style for variable sizing.
     ratio_map = {
-        'em': 12 * twipperin / 144, # TODO: Use Body Text font size
+        'em': 12 * twipperin / 72,
         'ex': 12 * twipperin / 144,
         'mm': twippercm / 10, 'cm': twippercm, 'in': twipperin,
         'px': twipperin / 96, 'pt': twipperin / 72, 'pc': twipperin / 6,
