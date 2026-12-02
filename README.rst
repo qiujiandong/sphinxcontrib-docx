@@ -111,3 +111,19 @@ Licence
 
 MIT Licence
 
+
+Development checks
+==================
+
+The regression suite uses Python 3.10 or later and Sphinx 7.4.7.
+CI runs it on Python 3.10 through 3.13; the historical minimum versions
+above are not covered by this suite.
+
+Set up an isolated environment and run the checks::
+
+   python -m venv .venv
+   .venv/bin/python -m pip install 'Sphinx==7.4.7' lxml pillow six
+   make test PYTHON=.venv/bin/python
+
+``make test`` runs local checks only. To publish a test release, use
+``make upload-testpypi``.
