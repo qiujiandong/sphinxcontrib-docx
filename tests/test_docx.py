@@ -161,3 +161,24 @@ class DocxTests(unittest.TestCase):
             'word/a.xml', 'word/b.xml', 'word/shared.xml',
             'word/_rels/a.xml.rels', 'word/_rels/b.xml.rels',
         })
+
+    def test_footnote_separators_use_valid_types_without_duplicates(self):
+        from docxbuilder.docx import docx
+
+        separators = docx.make_element_tree([
+            ['w:footnotes'],
+            [['w:footnote', {'w:type': 'separator', 'w:id': '-1'}],
+             [['w:p'], [['w:r'], [['w:separator']]]]],
+            [['w:footnote', {'w:type': 'continuationSeparator', 'w:id': '0'}],
+             [['w:p'], [['w:r'], [['w:continuationSeparator']]]]],
+        ])
+        for original in [None, separators]:
+            with self.subTest(has_separators=original is not None):
+                notes, _, _ = docx.collect_referenced_footnotes(
+                    original, docx.make_element_tree([['w:document']]))
+                self.assertEqual(len(notes), 2)
+                self.assertEqual({note.get(docx.norm_name('w:type')) for note in notes.values()},
+                                 {'separator', 'continuationSeparator'})
+                for note in notes.values():
+                    kind = note.get(docx.norm_name('w:type'))
+                    self.assertEqual(len(docx.get_elements(note, './/w:' + kind)), 1)

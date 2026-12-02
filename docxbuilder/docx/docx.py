@@ -1393,7 +1393,7 @@ def collect_referenced_footnotes(footnotes, xml):
              [['w:r'], [['w:' + footnote_type]]],
             ],
         ])
-    required_footnote_types = ['separate', 'continuationSeparator']
+    required_footnote_types = ['separator', 'continuationSeparator']
     for ftype in required_footnote_types:
         if ftype not in footnote_type_set:
             fid = str(footnote_id_pool.next_id())
