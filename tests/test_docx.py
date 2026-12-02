@@ -182,3 +182,44 @@ class DocxTests(unittest.TestCase):
                 for note in notes.values():
                     kind = note.get(docx.norm_name('w:type'))
                     self.assertEqual(len(docx.get_elements(note, './/w:' + kind)), 1)
+
+    def test_cover_data_is_reused_with_both_custom_xml_namespaces(self):
+        import io
+        from lxml import etree
+        from create_style_file import create_style_file
+        from docxbuilder.docx import docx
+
+        create_style_file()
+        old_relation = docx.REL_TYPE_CUSTOM_XML_PROPS
+        new_relation = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps'
+        old_namespace = docx.NSPREFIXES['ds']
+        new_namespace = 'http://schemas.openxmlformats.org/officeDocument/2006/customXml'
+        for relation in [old_relation, new_relation]:
+            for namespace in [old_namespace, new_namespace]:
+                with self.subTest(relation=relation, namespace=namespace):
+                    template = io.BytesIO()
+                    with zipfile.ZipFile('docxbuilder/docx/style.docx') as source:
+                        with zipfile.ZipFile(template, 'w') as target:
+                            for name in source.namelist():
+                                data = source.read(name)
+                                if name == 'customXml/_rels/item1.xml.rels':
+                                    data = data.replace(old_relation.encode(), relation.encode())
+                                elif name == 'customXml/itemProps1.xml':
+                                    data = data.replace(old_namespace.encode(), namespace.encode())
+                                target.writestr(name, data)
+                    template.seek(0)
+                    composer = docx.DocxComposer(template, True)
+                    self.assertEqual(composer.style_docx.get_custom_xml_path(
+                        docx.COVER_PAGE_PROPERTY_ITEMID), 'customXml/item1.xml')
+                    self.assertIsNone(composer.style_docx.get_custom_xml_path('{unknown}'))
+                    props, _ = docx.classify_properties({'companyAddress': 'Updated address'})
+                    with zipfile.ZipFile(io.BytesIO(composer.asbytes(False, props))) as result:
+                        self.assertNotIn('customXml/item2.xml', result.namelist())
+                        self.assertEqual([name for name in result.namelist()
+                                          if name.startswith('customXml/itemProps')],
+                                         ['customXml/itemProps1.xml'])
+                        cover = etree.fromstring(result.read('customXml/item1.xml'))
+                        address = cover.find(
+                            '{http://schemas.microsoft.com/office/2006/coverPageProps}CompanyAddress')
+                        self.assertIsNotNone(address)
+                        self.assertEqual(address.text, 'Updated address')

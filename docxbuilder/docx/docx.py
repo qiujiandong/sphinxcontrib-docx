@@ -1123,16 +1123,22 @@ class DocxDocument: # pylint: disable=too-many-public-methods
             custom_xml_rel = self.get_xmltree(create_rels_path(custom_xml_path))
             if custom_xml_rel is None:
                 continue
-            props_target = get_relation_target(
-                custom_xml_rel, REL_TYPE_CUSTOM_XML_PROPS)
+            props_target = (get_relation_target(
+                custom_xml_rel, REL_TYPE_CUSTOM_XML_PROPS) or get_relation_target(
+                    custom_xml_rel,
+                    'http://schemas.openxmlformats.org/officeDocument/2006/relationships/customXmlProps'))
             if props_target is None:
                 continue
             props = self.get_xmltree(posixpath.normpath(posixpath.join(
                 posixpath.dirname(custom_xml_path), props_target)))
             if props is None:
                 continue
-            if get_attribute(props, '/ds:datastoreItem', 'ds:itemID') == itemid:
-                return custom_xml_path
+            for namespace in (
+                    NSPREFIXES['ds'],
+                    'http://schemas.openxmlformats.org/officeDocument/2006/customXml'):
+                if (props.tag == '{%s}datastoreItem' % namespace
+                        and props.get('{%s}itemID' % namespace) == itemid):
+                    return custom_xml_path
         return None
 
     @property
