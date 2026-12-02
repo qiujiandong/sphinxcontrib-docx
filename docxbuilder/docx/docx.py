@@ -1230,6 +1230,8 @@ class DocxDocument: # pylint: disable=too-many-public-methods
                 posixpath.join(basedir, attr['Target']))
             if filepath.startswith('/'):
                 filepath = filepath[1:]
+            if filepath in rel_files:
+                continue
             rel_files.add(filepath)
             rel_filepath = create_rels_path(filepath)
             rel_xml = self.get_xmltree(rel_filepath)

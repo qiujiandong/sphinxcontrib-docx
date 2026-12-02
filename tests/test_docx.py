@@ -132,3 +132,32 @@ class DocxTests(unittest.TestCase):
                 properties, invalids = classify_properties({'lastPrinted': value})
                 self.assertEqual(invalids, {})
                 self.assertEqual(properties['core']['lastPrinted'], expected)
+
+    def test_relationship_collection_handles_cycles_and_shared_targets(self):
+        import io
+        from lxml import etree
+        from docxbuilder.docx import docx
+
+        contents = io.BytesIO()
+        with zipfile.ZipFile(contents, 'w') as archive:
+            for name in ['a', 'b', 'shared']:
+                archive.writestr('word/' + name + '.xml', '<root/>')
+            for name, targets in [('a', ['b.xml', 'shared.xml', 'a.xml']),
+                                  ('b', ['a.xml', 'shared.xml'])]:
+                relationships = docx.make_relationships([
+                    {'Id': 'rId%d' % index, 'Type': 'urn:test', 'Target': target}
+                    for index, target in enumerate(targets, 1)])
+                archive.writestr('word/_rels/' + name + '.xml.rels',
+                                 etree.tostring(relationships))
+        contents.seek(0)
+        document = DocxDocument.__new__(DocxDocument)
+        document.docpath = 'word/document.xml'
+        with zipfile.ZipFile(contents) as document.docx:
+            files = document.collect_all_relation_files([
+                {'Target': 'a.xml'}, {'Target': './a.xml'},
+                {'Target': 'https://example.com', 'TargetMode': 'External'},
+            ])
+        self.assertEqual(files, {
+            'word/a.xml', 'word/b.xml', 'word/shared.xml',
+            'word/_rels/a.xml.rels', 'word/_rels/b.xml.rels',
+        })
