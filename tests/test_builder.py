@@ -15,3 +15,12 @@ class BuilderTests(unittest.TestCase):
         env.get_doctree.side_effect = RuntimeError('broken child')
         with self.assertRaisesRegex(RuntimeError, 'broken child'):
             insert_all_toctrees(tree, 'index', env, [])
+
+    def test_empty_output_filename_warns_and_is_skipped(self):
+        builder = Mock()
+        builder.config.docx_documents = [('index', '', {})]
+        builder.env.all_docs = {'index'}
+        builder._docx_documents = []
+        DocxBuilder.prepare_writing(builder, [])
+        self.assertEqual(builder._docx_documents, [])
+        self.assertIn('invalid filename', builder._logger.warning.call_args_list[0][0][0])

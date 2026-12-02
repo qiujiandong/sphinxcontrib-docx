@@ -50,8 +50,8 @@ class DocxBuilder(Builder):
                 continue
             if not entry[1]:
                 self._logger.warning(
-                    'invalid filename %s s found for %s '
-                    'in docx_documents' % (entry[1]. entry[0]))
+                    'invalid filename %s is found for %s '
+                    'in docx_documents' % (entry[1], entry[0]))
                 continue
             self._docx_documents.append(entry)
         if not self._docx_documents:
