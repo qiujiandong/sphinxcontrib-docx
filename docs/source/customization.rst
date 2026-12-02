@@ -22,6 +22,38 @@ The lists of styles used by Docxbuilder, see :numref:`document_style_section`.
 About cover page, see :numref:`coverpage_section`.
 About section settings, see :numref:`section_settings_section`.
 
+Chinese and Latin fonts
+^^^^^^^^^^^^^^^^^^^^^^^
+
+To create a reusable font template:
+
+#. Run ``python create_style_file.py`` from the repository root if the default
+   ``docxbuilder/docx/style.docx`` file does not exist.
+#. Copy that file to ``custom_style.docx`` beside your Sphinx ``conf.py``.
+#. Open the copy in Word. In the Styles pane, modify **Body Text** and set
+   its East Asian font to SimSun and its Latin font to Times New Roman.
+   Set the font size to 12 pt, for example.
+#. Modify **Heading 1**, **Heading 2**, and other heading styles as needed.
+   Use **Literal Block** for code blocks and **Literal** for inline code;
+   Consolas is an example Latin code font. Set an East Asian font separately
+   if the code contains Chinese text.
+#. Save the template and configure ``conf.py``::
+
+      docx_style = 'custom_style.docx'
+
+#. Build again with ``sphinx-build -b docx path/to/source path/to/output``.
+
+Modify the styles themselves, rather than applying fonts directly to selected
+sample text: the template's ordinary body contents are not copied to the output.
+Styles inherit settings from their base styles, but an explicit font on a
+heading or character style overrides the inherited font. If some text keeps its
+old font, check its own style as well as **Body Text**.
+
+The template path is relative to ``conf.py``. Fonts must be installed on the
+computer displaying the generated document; otherwise its viewer may substitute
+another font. The example font names above are illustrative and do not install
+or embed fonts.
+
 .. _`document_style_section`:
 
 Document style
