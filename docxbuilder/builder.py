@@ -132,12 +132,9 @@ def insert_all_toctrees(tree, docname, env, traversed):
         for includefile in includefiles:
             if includefile in traversed:
                 continue
-            try:
-                traversed.append(includefile)
-                subtree = insert_all_toctrees(
-                    env.get_doctree(includefile), includefile, env, traversed)
-            except Exception: # pylint: disable=broad-except
-                continue
+            traversed.append(includefile)
+            subtree = insert_all_toctrees(
+                env.get_doctree(includefile), includefile, env, traversed)
             start_of_file = addnodes.start_of_file(docname=includefile)
             start_of_file.children = subtree.children
             newnodes.append(start_of_file)
