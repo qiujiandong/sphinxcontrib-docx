@@ -122,8 +122,13 @@ above are not covered by this suite.
 Set up an isolated environment and run the checks::
 
    python -m venv .venv
-   .venv/bin/python -m pip install 'Sphinx==7.4.7' lxml pillow six
+   .venv/bin/python -m pip install -r requirements-dev.txt
    make test PYTHON=.venv/bin/python
+   make typecheck PYTHON=.venv/bin/python
 
 ``make test`` runs local checks only. To publish a test release, use
 ``make upload-testpypi``.
+
+Pyright uses the project-local ``.venv`` through ``pyrightconfig.json``.
+Development dependencies include lxml type declarations and the optional math
+converters so imports can be checked without disabling diagnostics.

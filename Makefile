@@ -20,7 +20,10 @@ upload: clean dist
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
+typecheck:
+	$(PYTHON) -m pyright
+
 upload-testpypi: clean dist
 	python -m twine upload --repository testpypi dist/*
 
-.PHONY: dist clean upload test upload-testpypi
+.PHONY: dist clean upload test typecheck upload-testpypi

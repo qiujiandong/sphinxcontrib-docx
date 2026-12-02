@@ -1,0 +1,7 @@
+{
+  "include": ["docxbuilder"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.10",
+  "typeCheckingMode": "basic"
+}
