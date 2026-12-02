@@ -94,8 +94,8 @@ class DocxBuilder(Builder):
                 numsec_map[key] = num
         return numsec_map
 
-    def write(self, *_ignored): # pylint: disable=arguments-differ
-        docnames = self.env.all_docs
+    def write(self, build_docnames, updated_docnames, method='update'):
+        docnames = set(self.env.all_docs)
 
         self._logger.info('preparing documents... ', nonl=True)
         self.prepare_writing(docnames)

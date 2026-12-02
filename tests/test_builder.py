@@ -24,3 +24,11 @@ class BuilderTests(unittest.TestCase):
         DocxBuilder.prepare_writing(builder, [])
         self.assertEqual(builder._docx_documents, [])
         self.assertIn('invalid filename', builder._logger.warning.call_args_list[0][0][0])
+
+    def test_write_accepts_sphinx_keyword_arguments(self):
+        builder = Mock()
+        builder.env.all_docs = {'index': 1}
+        builder._docx_documents = []
+        DocxBuilder.write(builder, build_docnames=None,
+                          updated_docnames=['index'], method='all')
+        builder.prepare_writing.assert_called_once_with({'index'})
