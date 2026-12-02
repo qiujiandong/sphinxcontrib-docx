@@ -36,3 +36,31 @@ class DocxTests(unittest.TestCase):
                 archive.writestr('word/_rels/document.xml.rels', '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>')
             with self.assertRaisesRegex(ValueError, 'styles part'):
                 DocxDocument(path)
+
+    def test_templates_without_optional_relationships_can_be_composed(self):
+        import io
+        from lxml import etree
+        from create_style_file import create_style_file
+        from docxbuilder.docx import docx
+
+        create_style_file()
+        for excluded in [docx.REL_TYPE_FOOTNOTES, docx.REL_TYPE_NUMBERING]:
+            with self.subTest(excluded=excluded):
+                template = io.BytesIO()
+                with zipfile.ZipFile('docxbuilder/docx/style.docx') as source:
+                    with zipfile.ZipFile(template, 'w') as target:
+                        for name in source.namelist():
+                            data = source.read(name)
+                            if name == 'word/_rels/document.xml.rels':
+                                relationships = etree.fromstring(data)
+                                for rel in list(relationships):
+                                    if rel.get('Type') == excluded:
+                                        relationships.remove(rel)
+                                data = etree.tostring(relationships)
+                            target.writestr(name, data)
+                template.seek(0)
+                composer = docx.DocxComposer(template, False)
+                props, _ = docx.classify_properties({})
+                with zipfile.ZipFile(io.BytesIO(composer.asbytes(False, props))) as result:
+                    self.assertIsNone(result.testzip())
+                    self.assertIn('word/document.xml', result.namelist())

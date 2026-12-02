@@ -1137,13 +1137,17 @@ class DocxDocument: # pylint: disable=too-many-public-methods
 
     @property
     def footnotes_relationships(self):
-        return self.get_xmltree(
-            create_rels_path(self._get_rel_target_path(REL_TYPE_FOOTNOTES)))
+        path = self._get_rel_target_path(REL_TYPE_FOOTNOTES)
+        if path is None:
+            return None
+        return self.get_xmltree(create_rels_path(path))
 
     @property
     def numbering_relationships(self):
-        return self.get_xmltree(
-            create_rels_path(self._get_rel_target_path(REL_TYPE_NUMBERING)))
+        path = self._get_rel_target_path(REL_TYPE_NUMBERING)
+        if path is None:
+            return None
+        return self.get_xmltree(create_rels_path(path))
 
     def get_xmltree(self, fname):
         '''
@@ -1356,6 +1360,8 @@ def get_cover_page_prop_info(style_docx):
     return CoverPagePropertyInfo(False, path)
 
 def collect_referenced_footnotes(footnotes, xml):
+    if footnotes is None:
+        footnotes = []
     id_attr = norm_name('w:id')
     ref_footnote_ids = set(
         f.get(id_attr) for f in get_elements(xml, '//w:footnoteReference'))
