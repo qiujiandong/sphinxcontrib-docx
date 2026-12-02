@@ -1,5 +1,9 @@
 {
-  "include": ["docxbuilder"],
+  "include": [
+    "docxbuilder",
+    "setup.py",
+    "create_style_file.py"
+  ],
   "venvPath": ".",
   "venv": ".venv",
   "pythonVersion": "3.10",

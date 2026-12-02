@@ -4,3 +4,5 @@ lxml-stubs==0.5.1
 latex2mathml
 mathml2omml
 pyright==1.1.414
+setuptools
+wheel

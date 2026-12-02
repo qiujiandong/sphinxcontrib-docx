@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import os
-from distutils.command import build
+from setuptools.command.build import build
 from setuptools import setup
 
-class CustomBuild(build.build, object):
+class CustomBuild(build):
     def run(self):
         from create_style_file import create_style_file
         create_style_file()
