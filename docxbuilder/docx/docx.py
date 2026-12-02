@@ -1438,6 +1438,8 @@ class DocxComposer: # pylint: disable=too-many-public-methods
             self.style_docx.footnotes, self.docbody)
         self._footnote_map = footnote_info[0] # docname#id => footnote contents
         self._footnote_id_map = footnote_info[1] # footnote_id => docname#id
+        self._footnote_id_by_key = {
+            key: fid for fid, key in self._footnote_id_map.items()}
         self._footnote_id_pool = footnote_info[2]
 
         self._run_style_property_cache = {}
@@ -1885,8 +1887,11 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         return rid
 
     def get_footnote_id(self, key):
-        fid = self._footnote_id_pool.next_id()
-        self._footnote_id_map[fid] = key
+        fid = self._footnote_id_by_key.get(key)
+        if fid is None:
+            fid = self._footnote_id_pool.next_id()
+            self._footnote_id_map[fid] = key
+            self._footnote_id_by_key[key] = fid
         return fid
 
     def append_footnote(self, key, contents):
