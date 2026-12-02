@@ -120,6 +120,7 @@ def norm_name(tagname):
 
 
 def get_elements(xml, path):
+    # type: (...) -> list
     '''
        Get elements from a Element tree with 'path'.
     '''
@@ -207,7 +208,7 @@ def get_max_attribute(elems, attribute, to_int=int):
 def fromstring(xml):
     """Parse string OOXML fragments"""
     ns = ' '.join('xmlns:%s="%s"' % (k, v) for k, v in NSPREFIXES.items())
-    return etree.fromstring('<dummy %s>%s</dummy>' % (ns, xml)).getchildren()
+    return list(etree.fromstring('<dummy %s>%s</dummy>' % (ns, xml)))
 
 def local_to_utc(value):
     utc = datetime.datetime.utcfromtimestamp(time.mktime(value.timetuple()))
@@ -215,8 +216,8 @@ def local_to_utc(value):
 
 def convert_to_W3CDTF_string(value): # pylint: disable=invalid-name
     if isinstance(value, datetime.datetime):
-        if value.tzinfo is not None:
-            offset = value.utcoffset()
+        offset = value.utcoffset()
+        if offset is not None:
             value = value.replace(tzinfo=None) - offset
         else:
             value = local_to_utc(value)
@@ -505,7 +506,7 @@ def make_run_style_property(style_id):
 def make_paragraph(
         indent, right_indent, style, align, keep_lines, keep_next, list_info,
         properties=None):
-    style_tree = [['w:pPr']]
+    style_tree = [['w:pPr']] # type: list
     if style is not None:
         style_tree.append([['w:pStyle', {'w:val': style}]])
     ind_attrs = {}
@@ -559,7 +560,7 @@ def make_paragraph_border_property(**kwargs):
         ('size', 'w:sz'), ('space', 'w:space'), ('color', 'w:color'),
         ('shadow', 'w:shadow'), ('frame', 'w:frame')
     ]
-    border_tree = [['w:pBdr']]
+    border_tree = [['w:pBdr']] # type: list
     for kind in ['top', 'left', 'bottom', 'right', 'between', 'bar']:
         if kind not in kwargs:
             continue
@@ -597,8 +598,8 @@ def make_section_prop_paragraph(section_prop):
     return para
 
 def make_run(text, style, preserve_space):
-    run_tree = [['w:r']]
-    run_prop = [['w:rPr']]
+    run_tree = [['w:r']] # type: list
+    run_prop = [['w:rPr']] # type: list
     for tagname, attrib in style.items():
         run_prop.append([[tagname, attrib]])
     if len(run_prop) != 1:
@@ -691,7 +692,7 @@ def make_inline_picture_run(
         ['w:r'],
         [['w:rPr'], [['w:noProof']]],
         [['w:drawing'], inline_tree]
-    ]
+    ] # type: list
     return make_element_tree(run_tree)
 
 def make_omath_paragraph(omath_elems):
@@ -707,7 +708,7 @@ def make_omath_paragraph(omath_elems):
     return omath_paragraph
 
 def make_omath_run(equation):
-    omath_tree = [['m:oMath']]
+    omath_tree = [['m:oMath']] # type: list
     equations = equation.split('\n')
     omath_tree.extend(
         [['m:r'], [['m:t', eq]], [['w:br']]] for eq in equations[:-1])
@@ -742,7 +743,7 @@ def make_table(
     if properties is not None:
         property_tree.extend(properties)
 
-    table_grid_tree = [['w:tblGrid']]
+    table_grid_tree = [['w:tblGrid']] # type: list
     for grid_col in grid_col_list:
         table_grid_tree.append([['w:gridCol', {'w:w': str(int(grid_col))}]])
 
@@ -799,7 +800,7 @@ def make_cell(index, is_first_column, cellsize, grid_span, vmerge, rotation,
     return make_element_tree([['w:tc'], property_tree])
 
 def make_table_cell_margin_property(**kwargs):
-    margin_tree = [['w:tblCellMar']]
+    margin_tree = [['w:tblCellMar']] # type: list
     for kind in ['top', 'left', 'bottom', 'right']:
         if kind in kwargs:
             margin_tree.append(
@@ -824,7 +825,7 @@ def make_footnote_reference(footnote_id, style_id):
     run_tree = [
         ['w:r'],
         [['w:footnoteReference', {'w:id': str(footnote_id)}]],
-    ]
+    ] # type: list
     if style_id is not None:
         run_tree.insert(1, [['w:rPr'], [['w:rStyle', {'w:val': style_id}]]])
     return make_element_tree(run_tree)
@@ -833,7 +834,7 @@ def make_footnote_ref(style_id):
     run_tree = [
         ['w:r'],
         [['w:footnoteRef']],
-    ]
+    ] # type: list
     if style_id is not None:
         run_tree.insert(1, [['w:rPr'], [['w:rStyle', {'w:val': style_id}]]])
     return make_element_tree(run_tree)
@@ -882,7 +883,7 @@ def make_table_of_contents(
     '''
        Create the Table of Content
     '''
-    sdt_content_tree = [['w:sdtContent']]
+    sdt_content_tree = [['w:sdtContent']] # type: list
     if toc_title is not None:
         title_tree = [
             ['w:p'],
@@ -991,7 +992,7 @@ def get_relation_ids(relationships):
 def make_relationships(relationships):
     '''Generate a relationships
     '''
-    rel_tree = [['Relationships']]
+    rel_tree = [['Relationships']] # type: list
     for attributes in relationships:
         rel_tree.append([['Relationship', attributes]])
     return make_element_tree(rel_tree, NSPREFIXES['pr'])
@@ -1065,6 +1066,8 @@ class DocxDocument: # pylint: disable=too-many-public-methods
         self.docx = zipfile.ZipFile(docxfile)
         docpath = get_relation_target(
             self.get_xmltree('_rels/.rels'), REL_TYPE_DOC)
+        if docpath is None:
+            raise ValueError('Style file is missing its document relationship')
         if docpath.startswith('/'):
             docpath = docpath[1:]
 
@@ -1074,6 +1077,8 @@ class DocxDocument: # pylint: disable=too-many-public-methods
         self.footnotes = self._get_rel_target_xml(REL_TYPE_FOOTNOTES)
         self.numbering = self._get_rel_target_xml(REL_TYPE_NUMBERING)
         self.styles = self._get_rel_target_xml(REL_TYPE_STYLES)
+        if self.styles is None:
+            raise ValueError('Style file is missing its styles part')
 
     def _get_rel_target_path(self, rel_type):
         target = get_relation_target(self.relationships, rel_type)
@@ -1592,6 +1597,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         xml_files.append(('word/document.xml', self.document))
         xml_files.append(('word/footnotes.xml', footnotes))
         xml_files.append(('word/numbering.xml', numbering))
+        assert self.style_docx.styles is not None
         xml_files.append(('word/styles.xml', self.style_docx.styles))
         xml_files.append(('word/settings.xml', settings))
 
@@ -1616,7 +1622,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
             for xmlpath, xml in xml_files:
                 treestring = etree.tostring(
                     xml, xml_declaration=True,
-                    encoding='UTF-8', standalone='yes')
+                    encoding='UTF-8', standalone=True)
                 out.writestr(xmlpath, treestring)
             for imgpath, (_, picname) in self._image_info_map.items():
                 out.write(imgpath, 'word/media/' + picname)
@@ -1789,7 +1795,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
             [['w:name', {'w:val': new_style_name}]],
             [['w:semiHidden']],
             [['w:qFormat']],
-        ]
+        ] # type: list
         if not is_hidden:
             style_tree.append([['w:unhideWhenUsed']])
         if based_style_name is not None:
@@ -1800,6 +1806,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         if make_property_tree is not None:
             style_tree.append(make_property_tree(new_style_id))
         new_style = make_element_tree(style_tree)
+        assert self.style_docx.styles is not None
         self.style_docx.styles.append(new_style)
         self._style_info[new_style_name] = StyleInfo(new_style)
         return True
@@ -1905,7 +1912,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         filename = '[Content_Types].xml'
         content_types = self.style_docx.get_xmltree(filename)
 
-        types_tree = [['Types']]
+        types_tree = [['Types']] # type: list
         # Add support for filetypes
         filetypes = {
             'rels': 'application/vnd.openxmlformats-package.relationships+xml',
@@ -1966,7 +1973,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         '''Create core properties (common document properties referred to in
            the 'Dublin Core' specification).
         '''
-        coreprops_tree = [['cp:coreProperties']]
+        coreprops_tree = [['cp:coreProperties']] # type: list
         for ns, prop, attr in CORE_PROPERTY_KEYS:
             value = props.get(prop, None)
             if value is None:
@@ -1991,7 +1998,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         return make_element_tree(appprops_tree, NSPREFIXES['ep'])
 
     def make_custom(self, custom_props): # pylint: disable=no-self-use
-        props_tree = [['Properties']]
+        props_tree = [['Properties']] # type: list
         # User defined pid must start from 2
         for pid, (name, value) in enumerate(custom_props.items(), 2):
             for type_, type_elem, to_str in CUSTOM_PROPERTY_TYPES:
@@ -2016,7 +2023,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         return ((item_path, item), (prop_path, prop), (rels_path, rels))
 
     def make_cover_page_props(self, props): # pylint: disable=no-self-use
-        props_tree = [['CoverPageProperties']]
+        props_tree = [['CoverPageProperties']] # type: list
         props_tree.extend(([[key, value]] for key, value in props.items()))
         xmlns = 'http://schemas.microsoft.com/office/2006/coverPageProps'
         return make_element_tree(props_tree, xmlns)
@@ -2028,7 +2035,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
             [['ds:schemaRefs'],
              [['ds:schemaRef', {'ds:uri': uri}]],
             ],
-        ]
+        ] # type: list
         return make_element_tree(props_tree)
 
     def make_item_rels(self, target): # pylint: disable=no-self-use
