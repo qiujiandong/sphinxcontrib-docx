@@ -1568,8 +1568,8 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         if left is None or right is None:
             based_left, based_right = self.get_table_horizon_margin(
                 style_info.get_based_style_id())
-            left = left or based_left
-            right = right or based_right
+            left = based_left if left is None else left
+            right = based_right if right is None else right
         return self._table_margin_cache.setdefault(style_id, (left, right))
 
     def asbytes(self, set_update_fields, props):

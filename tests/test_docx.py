@@ -84,3 +84,20 @@ class DocxTests(unittest.TestCase):
                 {'Target': 'header1.xml'}, {'Target': 'footer1.xml'},
                 {'Target': 'https://example.com', 'TargetMode': 'External'},
             ]), {98, 99})
+
+    def test_table_margin_inheritance_preserves_explicit_zero(self):
+        from docxbuilder.docx import docx
+
+        for side in ['left', 'right']:
+            with self.subTest(side=side):
+                style = docx.make_element_tree([
+                    ['w:style', {'w:styleId': 'ZeroMargin', 'w:type': 'table'}],
+                    [['w:tblPr'], [['w:tblCellMar'],
+                        [['w:' + side, {'w:w': '0', 'w:type': 'dxa'}]]]],
+                ])
+                composer = docx.DocxComposer.__new__(docx.DocxComposer)
+                composer._style_info = {'ZeroMargin': docx.StyleInfo(style)}
+                composer._table_margin_cache = {}
+                expected = (0, 115) if side == 'left' else (115, 0)
+                self.assertEqual(composer.get_table_horizon_margin('ZeroMargin'), expected)
+                self.assertEqual(composer.get_table_horizon_margin('ZeroMargin'), expected)
