@@ -303,6 +303,8 @@ def check_core_props(key, value, core_props):
         if isinstance(value, (datetime.datetime, datetime.date)):
             core_props['lastPrinted'] = value.strftime(time_fmt)
         else:
+            if not isinstance(value, six.string_types):
+                raise RuntimeError('Invalid value type')
             try:
                 datetime.datetime.strptime(value, time_fmt)
             except ValueError:
@@ -375,6 +377,8 @@ def classify_properties(props):
     invalids = {}
     for key, value in props.items():
         try:
+            if not isinstance(key, six.string_types) or not key:
+                raise RuntimeError('Property name must be a nonempty string')
             if check_core_props(key, value, props_map['core']):
                 continue
             if check_app_props(key, value, props_map['app']):

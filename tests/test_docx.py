@@ -101,3 +101,34 @@ class DocxTests(unittest.TestCase):
                 expected = (0, 115) if side == 'left' else (115, 0)
                 self.assertEqual(composer.get_table_horizon_margin('ZeroMargin'), expected)
                 self.assertEqual(composer.get_table_horizon_margin('ZeroMargin'), expected)
+
+    def test_invalid_property_names_are_reported_without_losing_valid_properties(self):
+        from docxbuilder.docx.docx import classify_properties
+
+        for key in ['', None, 123, ('tuple',)]:
+            with self.subTest(key=key):
+                properties, invalids = classify_properties({key: 'invalid', 'title': 'Kept'})
+                self.assertIn(key, invalids)
+                self.assertEqual(properties['core'], {'title': 'Kept'})
+                self.assertEqual(properties['custom'], {})
+
+    def test_invalid_last_printed_values_are_reported(self):
+        from docxbuilder.docx.docx import classify_properties
+
+        for value in [123, None, True, [], {}, 'not a date']:
+            with self.subTest(value=value):
+                properties, invalids = classify_properties({'lastPrinted': value})
+                self.assertIn('lastPrinted', invalids)
+                self.assertNotIn('lastPrinted', properties['core'])
+
+    def test_last_printed_accepts_dates_datetimes_and_strings(self):
+        from docxbuilder.docx.docx import classify_properties
+
+        for value, expected in [
+                (datetime.date(2020, 1, 2), '2020-01-02T00:00:00'),
+                (datetime.datetime(2020, 1, 2, 3, 4, 5), '2020-01-02T03:04:05'),
+                ('2020-01-02T03:04:05', '2020-01-02T03:04:05')]:
+            with self.subTest(value=value):
+                properties, invalids = classify_properties({'lastPrinted': value})
+                self.assertEqual(invalids, {})
+                self.assertEqual(properties['core']['lastPrinted'], expected)
