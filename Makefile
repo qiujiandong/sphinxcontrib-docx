@@ -1,3 +1,5 @@
+PYTHON ?= python
+
 dist:
 	python setup.py sdist
 	python setup.py bdist_wheel --universal
@@ -15,7 +17,10 @@ update_style_file:
 upload: clean dist
 	python -m twine upload --repository pypi dist/*
 
-test: clean dist
+test:
+	$(PYTHON) -m unittest discover -s tests -v
+
+upload-testpypi: clean dist
 	python -m twine upload --repository testpypi dist/*
 
-.PHONY: dist clean upload test
+.PHONY: dist clean upload test upload-testpypi
