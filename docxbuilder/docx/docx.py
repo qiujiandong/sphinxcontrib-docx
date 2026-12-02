@@ -1252,7 +1252,7 @@ class DocxDocument: # pylint: disable=too-many-public-methods
             if attr.get('TargetMode', 'Internal') == 'External':
                 continue
             filepath = posixpath.normpath(
-                posixpath.join(self.docpath, attr['Target']))
+                posixpath.join(posixpath.dirname(self.docpath), attr['Target']))
             if filepath.startswith('/'):
                 filepath = filepath[1:]
             xml = self.get_xmltree(filepath)

@@ -64,3 +64,23 @@ class DocxTests(unittest.TestCase):
                 with zipfile.ZipFile(io.BytesIO(composer.asbytes(False, props))) as result:
                     self.assertIsNone(result.testzip())
                     self.assertIn('word/document.xml', result.namelist())
+
+    def test_collect_numbering_from_header_and_footer(self):
+        import io
+        from docxbuilder.docx import docx
+
+        contents = io.BytesIO()
+        with zipfile.ZipFile(contents, 'w') as archive:
+            for name, number in [('header1.xml', 98), ('footer1.xml', 99)]:
+                archive.writestr('word/' + name,
+                                 '<w:p xmlns:w="%s"><w:pPr><w:numPr>'
+                                 '<w:numId w:val="%s"/></w:numPr></w:pPr></w:p>'
+                                 % (docx.NSPREFIXES['w'], number))
+        contents.seek(0)
+        document = DocxDocument.__new__(DocxDocument)
+        document.docpath = 'word/document.xml'
+        with zipfile.ZipFile(contents) as document.docx:
+            self.assertEqual(document.collect_num_ids([
+                {'Target': 'header1.xml'}, {'Target': 'footer1.xml'},
+                {'Target': 'https://example.com', 'TargetMode': 'External'},
+            ]), {98, 99})
