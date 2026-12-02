@@ -177,6 +177,7 @@ class DocxWriter(writers.Writer):
 
     def translate(self):
         visitor = self.builder.create_translator(self.document, self.builder)
+        assert self.document is not None
         self.document.walkabout(visitor)
         self.output = visitor.asbytes()
 
@@ -190,7 +191,8 @@ def to_error_string(contents):
     return type(contents).__name__ + '\n' + func(contents.to_xml())
 
 class BookmarkElement(object):
-    pass
+    def to_xml(self):
+        raise NotImplementedError
 
 class ParagraphElement(object):
     pass
@@ -474,7 +476,9 @@ class Table(TableElement):
 
         if keep_next:
             first = next(e for e in cell if isinstance(e, contents_types))
-            first.keep_next()
+            set_keep_next = getattr(first, 'keep_next', None)
+            if set_keep_next is not None:
+                set_keep_next()
         cell_elem.extend(c.to_xml() for c in cell)
         return cell_elem
 
@@ -843,7 +847,7 @@ class DocxTranslator(nodes.NodeVisitor):
         self._docx = docx.DocxComposer(
             stylefile, builder.config['docx_coverpage'])
         default_orient, sect_props = self._docx.get_section_properties()
-        self._doc_stack = []
+        self._doc_stack = [] # type: list
         self._doc_stack.append(
             Document(self._docx.docbody, default_orient, sect_props))
         self._docname_stack = []
@@ -1133,6 +1137,7 @@ class DocxTranslator(nodes.NodeVisitor):
 
     def depart_admonition_node(
             self, node, style=None, align='center', margin='10%'):
+        # type: (nodes.Element, str | None, str | None, str | int) -> None
         """Insert a table of admonition represented by the node.
 
         This function shall be called from depart method for the node
@@ -1422,6 +1427,7 @@ class DocxTranslator(nodes.NodeVisitor):
         self._append_bookmark_end(node.get('ids', []))
 
     def visit_literal_block(self, node):
+        # type: (nodes.Element) -> None
         self._append_bookmark_start(node.get('ids', []))
         text = node.astext()
         keep_lines = (text.count('\n') + 1 < 20)
@@ -1465,13 +1471,13 @@ class DocxTranslator(nodes.NodeVisitor):
         raise nodes.SkipChildren
 
     def depart_literal_block(self, node):
-        if isinstance(self._doc_stack[-1], LiteralBlockTable):
-            self._pop_and_append()
+        # type: (nodes.Element) -> None
+        is_table = isinstance(self._doc_stack[-1], LiteralBlockTable)
+        self._pop_and_append()
+        if is_table:
             self._doc_stack[-1].append(
                 self._make_paragraph(
                     style=DocxTranslator.TABLE_BOTTOM_MARGIN_STYLE_NAME))
-        else:
-            self._pop_and_append()
         self._append_bookmark_end(node.get('ids', []))
 
     def visit_doctest_block(self, node):
@@ -2493,7 +2499,7 @@ class DocxTranslator(nodes.NodeVisitor):
 
     def unknown_visit(self, node):
         self._logger.warning(
-            'Ignore unknown node ' + node.tagname, location=node)
+            'Ignore unknown node ' + getattr(node, 'tagname', type(node).__name__), location=node)
         raise nodes.SkipNode
 
     def _get_bookmark_name(self, refuri):
@@ -2533,6 +2539,7 @@ class DocxTranslator(nodes.NodeVisitor):
             img_width, img_height = get_image_size(filename)
             height = img_height * width / img_width
 
+        assert width is not None and height is not None
         scale = node.get('scale')
         if scale is not None:
             scale = float(scale) / 100
@@ -2568,6 +2575,7 @@ class DocxTranslator(nodes.NodeVisitor):
             classes = outline.get('classes')
             level_class = next(c for c in classes if c.startswith('toctree-l'))
             ref = outline[0]
+            assert isinstance(ref, nodes.Element)
             secnum = ref.get('secnumber')
             if secnum is not None:
                 text = '.'.join(map(str, secnum)) + ' ' + ref.astext()
