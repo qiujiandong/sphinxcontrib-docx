@@ -90,7 +90,7 @@ and the table styles are described in :numref:`table_style_table`.
    * - Subscript
      - This is :sub:`Subscript`.
    * - Problematic
-     - This is |Problematic|\ [#Problematic]_.
+     - Applied to invalid markup [#Problematic]_.
    * - Title Reference
      - This is :title:`Title Reference`.
    * - Abbreviation
@@ -128,7 +128,9 @@ and the table styles are described in :numref:`table_style_table`.
      - Style for footnote.
        See :ref:`Footnote of Footnote Reference <footnote_reference_example>`.
    * - Bibliography
-     - .. [BIB] This is Bibliography.
+     - Citation example: [BIB]_.
+
+       .. [BIB] This is Bibliography.
    * - | Definition Term
        | Definition
      - This is Definition Term : classifier one : classifier two

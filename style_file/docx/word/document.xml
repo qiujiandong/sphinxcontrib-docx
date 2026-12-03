@@ -37,7 +37,7 @@
                           <w:b/>
                           <w:bCs/>
                         </w:rPr>
-                        <w:alias w:val="タイトル"/>
+                        <w:alias w:val="Title"/>
                         <w:id w:val="36132638"/>
                         <w:placeholder>
                           <w:docPart w:val="FEF9F005431A3B48AB85E5D43659FBD2"/>
@@ -82,7 +82,7 @@
                           <w:sz w:val="32"/>
                           <w:szCs w:val="32"/>
                         </w:rPr>
-                        <w:alias w:val="サブタイトル"/>
+                        <w:alias w:val="Subtitle"/>
                         <w:tag w:val="Subtitle"/>
                         <w:id w:val="36132639"/>
                         <w:showingPlcHdr/>
@@ -136,7 +136,7 @@
                             <w:sz w:val="28"/>
                             <w:szCs w:val="28"/>
                           </w:rPr>
-                          <w:alias w:val="作成者名"/>
+                          <w:alias w:val="Author"/>
                           <w:id w:val="36132640"/>
                           <w:dataBinding w:prefixMappings="xmlns:ns0='http://purl.org/dc/elements/1.1/' xmlns:ns1='http://schemas.openxmlformats.org/package/2006/metadata/core-properties' " w:xpath="/ns1:coreProperties[1]/ns0:creator[1]" w:storeItemID="{6C3C8BC8-F283-45AE-878A-BAB7291924A1}"/>
                           <w:text/>
