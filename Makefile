@@ -23,7 +23,13 @@ test:
 typecheck:
 	$(PYTHON) -m pyright
 
+format-style:
+	$(PYTHON) format_style_xml.py
+
+check-style:
+	$(PYTHON) format_style_xml.py --check
+
 upload-testpypi: clean dist
 	$(PYTHON) -m twine upload --repository testpypi dist/*
 
-.PHONY: dist clean upload test typecheck upload-testpypi
+.PHONY: dist clean upload test typecheck format-style check-style upload-testpypi

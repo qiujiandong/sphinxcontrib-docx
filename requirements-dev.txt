@@ -6,3 +6,4 @@ mathml2omml
 pyright==1.1.414
 setuptools
 wheel
+xmlformatter==0.2.9

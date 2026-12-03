@@ -132,3 +132,21 @@ Set up an isolated environment and run the checks::
 Pyright uses the project-local ``.venv`` through ``pyrightconfig.json``.
 Development dependencies include lxml type declarations and the optional math
 converters so imports can be checked without disabling diagnostics.
+
+Format the bundled DOCX template XML and relationship files::
+
+   make format-style PYTHON=.venv/bin/python
+
+Check their formatting without changing files::
+
+   make check-style PYTHON=.venv/bin/python
+
+The script recursively processes ``style_file/docx`` (including ``.rels``),
+uses two-space indentation and UTF-8 with a final newline, and skips binary
+assets. Check mode exits with status 1 for formatting differences or errors.
+Formatting preserves Word text whitespace and checks XML content before
+replacing each file; files whose content would change are reported and left
+untouched. This checks XML syntax and formatting, not the OOXML schema.
+
+After formatting, rebuild ``style.docx`` with
+``.venv/bin/python create_style_file.py``.
