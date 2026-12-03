@@ -47,6 +47,53 @@ Usage
 Docxbuilder defines the below configurations to specify the style file or to
 customize the docx document properties.
 
+**language**
+  The existing Sphinx language configuration also sets the DOCX default text
+  language and theme font language. For example, in ``conf.py``::
+
+     language = 'zh_CN'
+
+  Underscores are converted to hyphens for Word (``zh-CN``). Chinese, Japanese,
+  and Korean update the East Asian language slot; Arabic, Persian, Hebrew,
+  and Urdu update the bidirectional language slot. Other language slots and
+  explicit language settings on individual styles or text are preserved.
+  Missing default-language and theme-language elements are created as needed.
+  A ``language`` property in ``docx_documents`` overrides the Sphinx language
+  for that output document, including its default text and theme font language.
+  Language settings select among the template's theme fonts; they do not
+  install fonts or override explicitly assigned font names.
+
+  The bundled template uses theme references instead of fixed Japanese fonts.
+  Choose the document language in ``conf.py``; Word selects the corresponding
+  East Asian fonts from the theme:
+
+  .. list-table:: Default East Asian fonts
+     :header-rows: 1
+
+     * - ``language``
+       - Heading font
+       - Body font
+     * - ``'zh_CN'``
+       - SimHei (黑体)
+       - SimSun (宋体)
+     * - ``'zh_TW'``
+       - PMingLiU (新細明體)
+       - PMingLiU (新細明體)
+     * - ``'ja'``
+       - Yu Gothic Medium (游ゴシック Medium)
+       - Yu Gothic Medium (游ゴシック Medium)
+     * - ``'ko'``
+       - Malgun Gothic (맑은 고딕)
+       - Malgun Gothic (맑은 고딕)
+
+  Latin headings use Arial and Latin body text uses Times New Roman. Code uses
+  Consolas for Latin characters and the theme body font for East Asian text.
+  These defaults target Windows Word; readers on other systems may need to
+  install the fonts or use a custom ``docx_style`` with suitable theme fonts.
+  The builder neither installs nor embeds fonts. Cover-control aliases and
+  style names use English; language-specific font names remain in the theme
+  so Japanese, Korean, and other scripts can still select their own fonts.
+
 **docx_documents**
   This value determines how to group the document tree into docx files.
   It must be a list of tuples ``(startdocname, targetname, docproperties, toctree_only)``,

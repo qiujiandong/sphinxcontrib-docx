@@ -16,7 +16,7 @@ class BuildTests(unittest.TestCase):
             root = Path(directory)
             source = root / 'source'
             source.mkdir()
-            (source / 'conf.py').write_text("extensions = ['docxbuilder']\nproject = 'Smoke'\n")
+            (source / 'conf.py').write_text("extensions = ['docxbuilder']\nproject = 'Smoke'\nlanguage = 'zh_CN'\ndocx_documents = [('index', 'Smoke.docx', {}, False), ('index', 'Override.docx', {'language': 'en_US'}, False)]\n")
             (source / 'index.rst').write_text('Root title\n==========\n\nRoot content.\n\nOne [#note]_ and again [#note]_. Another [#other]_.\n\n.. [#note] Repeated footnote body.\n.. [#other] Other footnote body.\n\n.. toctree::\n\n   child\n')
             (source / 'child.rst').write_text('Child title\n===========\n\nChild content.\n')
             app = Sphinx(str(source), str(source), str(root / 'out'),
@@ -38,3 +38,24 @@ class BuildTests(unittest.TestCase):
                 bodies = [''.join(note.itertext()) for note in footnotes]
                 self.assertEqual(sum('Repeated footnote body.' in body for body in bodies), 1)
                 self.assertEqual(sum('Other footnote body.' in body for body in bodies), 1)
+                styles = etree.fromstring(document.read('word/styles.xml'))
+                settings = etree.fromstring(document.read('word/settings.xml'))
+                core = etree.fromstring(document.read('docProps/core.xml'))
+                self.assertEqual(styles.xpath(
+                    'string(w:docDefaults/w:rPrDefault/w:rPr/w:lang/@w:eastAsia)',
+                    namespaces=namespaces), 'zh-CN')
+                self.assertEqual(settings.xpath('string(w:themeFontLang/@w:eastAsia)',
+                                                namespaces=namespaces), 'zh-CN')
+                self.assertEqual(core.find('{http://purl.org/dc/elements/1.1/}language').text,
+                                 'zh-CN')
+            with zipfile.ZipFile(root / 'out' / 'Override.docx') as document:
+                styles = etree.fromstring(document.read('word/styles.xml'))
+                settings = etree.fromstring(document.read('word/settings.xml'))
+                core = etree.fromstring(document.read('docProps/core.xml'))
+                self.assertEqual(styles.xpath(
+                    'string(w:docDefaults/w:rPrDefault/w:rPr/w:lang/@w:val)',
+                    namespaces=namespaces), 'en-US')
+                self.assertEqual(settings.xpath('string(w:themeFontLang/@w:val)',
+                                                namespaces=namespaces), 'en-US')
+                self.assertEqual(core.find('{http://purl.org/dc/elements/1.1/}language').text,
+                                 'en-US')

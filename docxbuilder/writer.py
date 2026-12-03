@@ -898,6 +898,7 @@ class DocxTranslator(nodes.NodeVisitor):
                 % (key, reason))
         props['core'].setdefault(
             'language', self._builder.config.language or 'en')
+        props['core']['language'] = props['core']['language'].replace('_', '-')
         return self._docx.asbytes(self._builder.config.docx_update_fields, props)
 
     def _get_custom_style(self, classes, style_type):

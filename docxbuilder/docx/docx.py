@@ -390,6 +390,15 @@ def classify_properties(props):
             invalids[key] = str(e)
     return props_map, invalids
 
+def _set_language(element, language):
+    language = language.replace('_', '-')
+    element.set(norm_name('w:val'), language)
+    base = language.split('-')[0].lower()
+    if base in ('zh', 'ja', 'ko'):
+        element.set(norm_name('w:eastAsia'), language)
+    elif base in ('ar', 'fa', 'he', 'ur'):
+        element.set(norm_name('w:bidi'), language)
+
 def get_orient(section_prop):
     page_size = get_elements(section_prop, 'w:pgSz')[0]
     return page_size.attrib.get(norm_name('w:orient'), 'portrait')
@@ -1589,6 +1598,17 @@ class DocxComposer: # pylint: disable=too-many-public-methods
     def asbytes(self, set_update_fields, props):
         '''Generate the composed document as docx binary.
         '''
+        language = props['core'].get('language')
+        if language:
+            parent = self.style_docx.styles
+            assert parent is not None
+            for tag in ('w:docDefaults', 'w:rPrDefault', 'w:rPr', 'w:lang'):
+                element = parent.find(norm_name(tag))
+                if element is None:
+                    element = make_element_tree([[tag]])
+                    parent.insert(0, element)
+                parent = element
+            _set_language(parent, language)
         xml_files = [
             ('_rels/.rels', self.make_root_rels()),
             ('docProps/app.xml', self.make_app(props['app'])),
@@ -1612,7 +1632,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         if numbering_rel_attrs:
             numbering_rels = self.make_numbering_rels(numbering_rel_attrs)
             xml_files.append(('word/_rels/numbering.xml.rels', numbering_rels))
-        settings = self.make_settings(set_update_fields)
+        settings = self.make_settings(set_update_fields, language)
 
         xml_files.append(('word/document.xml', self.document))
         xml_files.append(('word/footnotes.xml', footnotes))
@@ -2141,7 +2161,7 @@ class DocxComposer: # pylint: disable=too-many-public-methods
                 numbering.insert(0, num_pic_bullet_elems[-1])
         return numbering
 
-    def make_settings(self, set_update_fields):
+    def make_settings(self, set_update_fields, language=None):
         """Create settings.xml.
 
         If set_update_fields is true, w:updateFields is set
@@ -2149,6 +2169,14 @@ class DocxComposer: # pylint: disable=too-many-public-methods
         settings = self.style_docx.settings
         if settings is None:
             settings = make_element_tree([['w:settings']])
+        if language:
+            theme_language = get_elements(settings, 'w:themeFontLang')
+            if not theme_language:
+                element = make_element_tree([['w:themeFontLang']])
+                settings.append(element)
+            else:
+                element = theme_language[-1]
+            _set_language(element, language)
         if set_update_fields:
             update_fields = get_elements(settings, 'w:updateFields')
             if update_fields:
