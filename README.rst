@@ -20,8 +20,8 @@ they provide the same import paths and must not be installed together.
 Requirements
 ************
 
-:Python: 2.7, 3.5 or latter
-:Sphinx: 1.7.6 or later
+:Python: 3.10 or later (CI covers 3.10 through 3.13)
+:Sphinx: 7.4.7 or later in the 7.x series
 
 *******
 Install
@@ -117,8 +117,8 @@ Development checks
 ==================
 
 The regression suite uses Python 3.10 or later and Sphinx 7.4.7.
-CI runs it on Python 3.10 through 3.13; the historical minimum versions
-above are not covered by this suite.
+CI runs it on Python 3.10 through 3.13. Other Sphinx major versions are
+not supported by this release.
 
 Set up an isolated environment and run the checks::
 

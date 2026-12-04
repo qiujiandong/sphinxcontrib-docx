@@ -34,7 +34,7 @@ setup(
         'docxbuilder.docx',
     ],
     install_requires=[
-        "Sphinx>=1.7.6",
+        "Sphinx>=7.4.7,<8",
         "lxml",
         "pillow",
         "six",
@@ -42,14 +42,18 @@ setup(
     extras_require={
         'math': ['latex2mathml', 'mathml2omml'],
     },
-    python_requires='>=2.7,!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,!=3.4.*',
+    python_requires='>=3.10',
     package_data={
         'docxbuilder.docx': ['style.docx'],
     },
     classifiers=[
         'Framework :: Sphinx :: Extension',
         'License :: OSI Approved :: MIT License',
-        'Programming Language :: Python :: 2.7',
+        'Programming Language :: Python :: 3 :: Only',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
         'Programming Language :: Python :: 3',
         'Topic :: Documentation :: Sphinx',
     ],

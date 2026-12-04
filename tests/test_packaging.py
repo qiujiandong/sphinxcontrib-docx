@@ -31,3 +31,19 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(metadata['author'], 'amedama41')
         self.assertIn('docxbuilder', metadata['packages'])
         self.assertEqual(metadata['long_description_content_type'], 'text/x-rst')
+
+    def test_runtime_requirements_match_the_tested_baseline(self):
+        from packaging.specifiers import SpecifierSet
+        from packaging.requirements import Requirement
+
+        with patch('setuptools.setup') as setup:
+            runpy.run_path('setup.py')
+        metadata = setup.call_args.kwargs
+        python = SpecifierSet(metadata['python_requires'])
+        self.assertNotIn('3.9', python)
+        self.assertIn('3.10', python)
+        sphinx = next(Requirement(value) for value in metadata['install_requires']
+                      if Requirement(value).name == 'Sphinx')
+        self.assertIn('7.4.7', sphinx.specifier)
+        self.assertNotIn('8.0', sphinx.specifier)
+        self.assertNotIn('Programming Language :: Python :: 2.7', metadata['classifiers'])

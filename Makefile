@@ -2,7 +2,7 @@ PYTHON ?= python
 
 dist:
 	$(PYTHON) setup.py sdist
-	$(PYTHON) setup.py bdist_wheel --universal
+	$(PYTHON) setup.py bdist_wheel
 
 clean:
 	-rm -rf docxbuilder/docx/style.docx build/ dist/ *.egg-info
