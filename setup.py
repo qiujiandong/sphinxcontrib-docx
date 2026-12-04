@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 import os
+import runpy
 from setuptools.command.build_py import build_py
 from setuptools import setup
 
 class CustomBuild(build_py):
     def run(self):
-        from create_style_file import create_style_file
-        create_style_file()
+        runpy.run_path(os.path.join(BASEDIR, 'create_style_file.py'), run_name='__main__')
         return super(CustomBuild, self).run()
 
 BASEDIR = os.path.dirname(os.path.abspath(__file__))
@@ -19,6 +19,8 @@ setup(
     description='Sphinx docx builder extension',
     long_description=LONG_DESCRIPTION,
     long_description_content_type='text/x-rst',
+    license='MIT',
+    license_files=['LICENSE', 'docxbuilder/docx/LICENSE.python-docx'],
     url='https://github.com/qiujiandong/sphinxcontrib-docx',
     project_urls={
         'Source': 'https://github.com/qiujiandong/sphinxcontrib-docx',
@@ -48,7 +50,6 @@ setup(
     },
     classifiers=[
         'Framework :: Sphinx :: Extension',
-        'License :: OSI Approved :: MIT License',
         'Programming Language :: Python :: 3 :: Only',
         'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',

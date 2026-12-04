@@ -1,8 +1,11 @@
 PYTHON ?= python
+DISTDIR ?= dist/release
 
 dist:
-	$(PYTHON) setup.py sdist
-	$(PYTHON) setup.py bdist_wheel
+	$(PYTHON) -m build --outdir $(DISTDIR)
+
+check-dist:
+	$(PYTHON) -m twine check --strict $(DISTDIR)/*.whl $(DISTDIR)/*.tar.gz
 
 clean:
 	-rm -rf docxbuilder/docx/style.docx build/ dist/ *.egg-info
@@ -14,8 +17,8 @@ update_style_file:
 	(cd style_file; make docx)
 	unzip style_file/build/docx/style.docx -d style_file/docx
 
-upload: clean dist
-	$(PYTHON) -m twine upload --repository pypi dist/*
+upload: check-dist
+	$(PYTHON) -m twine upload --repository pypi $(DISTDIR)/*.whl $(DISTDIR)/*.tar.gz
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -29,7 +32,7 @@ format-style:
 check-style:
 	$(PYTHON) format_style_xml.py --check
 
-upload-testpypi: clean dist
-	$(PYTHON) -m twine upload --repository testpypi dist/*
+upload-testpypi: check-dist
+	$(PYTHON) -m twine upload --repository testpypi $(DISTDIR)/*.whl $(DISTDIR)/*.tar.gz
 
-.PHONY: dist clean upload test typecheck format-style check-style upload-testpypi
+.PHONY: dist check-dist clean upload test typecheck format-style check-style upload-testpypi
