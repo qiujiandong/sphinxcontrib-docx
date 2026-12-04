@@ -23,11 +23,11 @@ Getting Started
 
 #. Install docxbuilder::
 
-     pip install docxbuilder
+     pip install sphinxcontrib-docx
 
    If you use the math directive in your document, you should install also extra packages::
 
-     pip install docxbuilder[math]
+     pip install sphinxcontrib-docx[math]
 
 #. Add 'docxbuilder' to ``extensions`` configuration of ``conf.py``::
 

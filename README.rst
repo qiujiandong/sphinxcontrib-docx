@@ -1,12 +1,13 @@
-###########
-docxbuilder
-###########
+##################
+sphinxcontrib-docx
+##################
 
-.. image:: https://readthedocs.org/projects/docxbuilder/badge/?version=latest
-   :target: https://docxbuilder.readthedocs.io/en/latest/?badge=latest
-   :alt: Documentation Status
-
-Docxbuilder is a Sphinx extension to build docx formatted documents.
+Sphinxcontrib-docx is an independently maintained fork of
+`docxbuilder <https://github.com/amedama41/docxbuilder>`_ 1.2.0.
+It builds DOCX documents with language-aware default fonts and template fixes.
+The Python module and Sphinx extension name remain ``docxbuilder``.
+Install this distribution instead of the original ``docxbuilder`` package;
+they provide the same import paths and must not be installed together.
 
 .. note::
 
@@ -28,7 +29,7 @@ Install
 
 Use pip::
 
-   pip install docxbuilder
+   pip install sphinxcontrib-docx
 
 *****
 Usage
@@ -58,7 +59,7 @@ You can control the generated document by adding configurations into ``conf.py``
    docx_style = 'path/to/custom_style.docx'
    docx_pagebreak_before_section = 1
 
-For more details, see `the documentation <https://docxbuilder.readthedocs.io/en/latest/>`_.
+For more details, see `the documentation source <https://github.com/qiujiandong/sphinxcontrib-docx/tree/develop/docs/source>`_.
 
 Style file
 ==========

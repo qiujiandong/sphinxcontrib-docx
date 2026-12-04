@@ -20,3 +20,14 @@ class PackagingTests(unittest.TestCase):
                 runpy.run_path('setup.py')
         command = setup.call_args.kwargs['cmdclass']['build_py']
         self.assertTrue(issubclass(command, build_py))
+
+    def test_fork_distribution_metadata(self):
+        with patch('setuptools.setup') as setup:
+            runpy.run_path('setup.py')
+        metadata = setup.call_args.kwargs
+        self.assertEqual(metadata['name'], 'sphinxcontrib-docx')
+        self.assertEqual(metadata['version'], '0.1.0')
+        self.assertEqual(metadata['url'], 'https://github.com/qiujiandong/sphinxcontrib-docx')
+        self.assertEqual(metadata['author'], 'amedama41')
+        self.assertIn('docxbuilder', metadata['packages'])
+        self.assertEqual(metadata['long_description_content_type'], 'text/x-rst')

@@ -14,11 +14,18 @@ with open(os.path.join(BASEDIR, 'README.rst'), 'r') as f:
     LONG_DESCRIPTION = f.read()
 
 setup(
-    name='docxbuilder',
-    version='1.2.0',
+    name='sphinxcontrib-docx',
+    version='0.1.0',
     description='Sphinx docx builder extension',
     long_description=LONG_DESCRIPTION,
-    url='https://github.com/amedama41/docxbuilder',
+    long_description_content_type='text/x-rst',
+    url='https://github.com/qiujiandong/sphinxcontrib-docx',
+    project_urls={
+        'Source': 'https://github.com/qiujiandong/sphinxcontrib-docx',
+        'Issues': 'https://github.com/qiujiandong/sphinxcontrib-docx/issues',
+        'Documentation': 'https://github.com/qiujiandong/sphinxcontrib-docx#readme',
+    },
+    maintainer='Jiandong Qiu',
     author='amedama41',
     author_email='kamo.devel41@gmail.com',
     keywords=['sphinx', 'extension', 'docx', 'OpenXML'],
