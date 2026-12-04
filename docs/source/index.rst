@@ -1,4 +1,4 @@
-:Copyright: 2019 by amedama41
+:Copyright: 2019 by amedama41; 2026 by Jiandong Qiu
 :Licence: MIT Licence
 
 .. Docxbuilder Documentation documentation master file, created by
