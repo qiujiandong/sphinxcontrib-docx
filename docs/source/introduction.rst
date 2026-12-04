@@ -182,14 +182,16 @@ These configurations can be added to ``conf.py``::
 Notes
 -----
 
-If the title of a rubiric directive is "Footnotes", Docxbuilder ignores the title as the latex write does
-(see `sphinx documents`_).
+If a rubric directive is titled "Footnotes" or its localized equivalent,
+sphinxcontrib-docx omits the heading, as Sphinx's LaTeX builder does
+(see `Sphinx documentation`_).
 
-.. _`sphinx documents`: http://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-rubric
+.. _`Sphinx documentation`: https://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-rubric
 
-TODO
-----
+Known limitations
+-----------------
 
-* Support URL path for image path.
-* Support image vertical alignment options.
+* Remote image URLs are not supported. Download images and reference local files.
+* Vertical alignment options for inline images (``top``, ``middle``, and
+  ``bottom``) are not supported.
 
