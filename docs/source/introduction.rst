@@ -12,8 +12,9 @@ Sphinx 7.4.7 or later in the 7.x series is required.
 
 .. note::
 
-   This extension is developed based on `sphinx-docxbuilder`_.
-   Though, there is no compatibility between these extensions.
+   The upstream docxbuilder project was developed based on `sphinx-docxbuilder`_.
+   These two upstream projects are not compatible with each other.
+   Sphinxcontrib-docx is an independently maintained fork of docxbuilder.
 
 .. _`Sphinx`: http://www.sphinx-doc.org/en/master/
 .. _`sphinx-docxbuilder`: https://bitbucket.org/haraisao/sphinx-docxbuilder/
