@@ -29,11 +29,11 @@ Getting Started
 
      pip install sphinxcontrib-docx[math]
 
-#. Add 'docxbuilder' to ``extensions`` configuration of ``conf.py``::
+#. Add 'sphinxcontrib.docx' to ``extensions`` configuration of ``conf.py``::
 
      extensions = [
          ...,
-         'docxbuilder',
+         'sphinxcontrib.docx',
          ...
      ]
 

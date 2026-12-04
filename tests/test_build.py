@@ -16,7 +16,7 @@ class BuildTests(unittest.TestCase):
             root = Path(directory)
             source = root / 'source'
             source.mkdir()
-            (source / 'conf.py').write_text("extensions = ['docxbuilder']\nproject = 'Smoke'\nlanguage = 'zh_CN'\ndocx_documents = [('index', 'Smoke.docx', {}, False), ('index', 'Override.docx', {'language': 'en_US'}, False)]\n")
+            (source / 'conf.py').write_text("extensions = ['sphinxcontrib.docx']\nproject = 'Smoke'\nlanguage = 'zh_CN'\ndocx_documents = [('index', 'Smoke.docx', {}, False), ('index', 'Override.docx', {'language': 'en_US'}, False)]\n")
             (source / 'index.rst').write_text('Root title\n==========\n\nRoot content.\n\nOne [#note]_ and again [#note]_. Another [#other]_.\n\n.. [#note] Repeated footnote body.\n.. [#other] Other footnote body.\n\n.. toctree::\n\n   child\n')
             (source / 'child.rst').write_text('Child title\n===========\n\nChild content.\n')
             app = Sphinx(str(source), str(source), str(root / 'out'),

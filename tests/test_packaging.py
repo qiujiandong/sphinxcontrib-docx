@@ -30,6 +30,7 @@ class PackagingTests(unittest.TestCase):
         self.assertEqual(metadata['url'], 'https://github.com/qiujiandong/sphinxcontrib-docx')
         self.assertEqual(metadata['author'], 'amedama41')
         self.assertIn('docxbuilder', metadata['packages'])
+        self.assertIn('sphinxcontrib.docx', metadata['packages'])
         self.assertEqual(metadata['long_description_content_type'], 'text/x-rst')
 
     def test_runtime_requirements_match_the_tested_baseline(self):

@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as directory:
     source = root / 'source'
     source.mkdir()
     (source / 'conf.py').write_text(
-        "extensions = ['docxbuilder']\nproject = 'Installed'\nlanguage = 'zh_CN'\n",
+        "extensions = ['sphinxcontrib.docx']\nproject = 'Installed'\nlanguage = 'zh_CN'\n",
         encoding='utf-8')
     (source / 'index.rst').write_text(
         'Installed package\n=================\n\nWheel smoke test.\n\n'

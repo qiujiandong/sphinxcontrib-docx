@@ -1,6 +1,7 @@
 {
   "include": [
     "docxbuilder",
+    "sphinxcontrib",
     "setup.py",
     "create_style_file.py",
     "format_style_xml.py"

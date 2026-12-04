@@ -32,6 +32,7 @@ setup(
     author_email='kamo.devel41@gmail.com',
     keywords=['sphinx', 'extension', 'docx', 'OpenXML'],
     packages=[
+        'sphinxcontrib.docx',
         'docxbuilder',
         'docxbuilder.docx',
     ],
