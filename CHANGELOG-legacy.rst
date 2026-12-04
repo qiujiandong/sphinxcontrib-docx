@@ -1,20 +1,3 @@
-Release 0.1.0 (unreleased)
---------------------------
-
-* Move the implementation to ``sphinxcontrib.docx``; replace old
-  ``docxbuilder`` imports when migrating from upstream.
-
-* First release of the independently maintained sphinxcontrib-docx fork,
-  based on upstream docxbuilder 1.2.0.
-* Add language-aware default text and theme fonts, including Chinese,
-  Japanese, and Korean profiles.
-* Fix template relationships, numbering, footnotes, property validation,
-  and document build errors.
-* Add regression tests, type checks, and safe XML formatting tools.
-
-Upstream release history
-========================
-
 Release 1.2.0 (2020-05-15)
 --------------------------
 
