@@ -8,12 +8,12 @@ check-dist:
 	$(PYTHON) -m twine check --strict $(DISTDIR)/*.whl $(DISTDIR)/*.tar.gz
 
 clean:
-	-rm -rf docxbuilder/docx/style.docx build/ dist/ *.egg-info
+	-rm -rf sphinxcontrib/docx/docx/style.docx build/ dist/ *.egg-info
 
 update_style_file:
 	$(PYTHON) create_style_file.py
 	(cd style_file; make docx)
-	mv style_file/build/docx/style.docx docxbuilder/docx/style.docx
+	mv style_file/build/docx/style.docx sphinxcontrib/docx/docx/style.docx
 	(cd style_file; make docx)
 	unzip style_file/build/docx/style.docx -d style_file/docx
 

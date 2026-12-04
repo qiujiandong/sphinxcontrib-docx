@@ -5,7 +5,7 @@ import zipfile
 from lxml import etree
 
 from create_style_file import create_style_file
-from docxbuilder.docx import docx
+from sphinxcontrib.docx.docx import docx
 
 
 class LanguageTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class LanguageTests(unittest.TestCase):
     def test_language_updates_default_text_and_theme_slots(self):
         for language in ['zh_CN', 'zh-TW', 'ja', 'ko', 'en_US', 'ar', 'he']:
             with self.subTest(language=language):
-                composer = docx.DocxComposer('docxbuilder/docx/style.docx', False)
+                composer = docx.DocxComposer('sphinxcontrib/docx/docx/style.docx', False)
                 original_lang = docx.get_elements(
                     composer.style_docx.styles, 'w:docDefaults/w:rPrDefault/w:rPr/w:lang')[0]
                 original_theme = docx.get_elements(
@@ -40,7 +40,7 @@ class LanguageTests(unittest.TestCase):
                                      else original.get(docx.norm_name('w:bidi')))
 
     def test_missing_language_elements_are_created(self):
-        composer = docx.DocxComposer('docxbuilder/docx/style.docx', False)
+        composer = docx.DocxComposer('sphinxcontrib/docx/docx/style.docx', False)
         styles = composer.style_docx.styles
         for defaults in docx.get_elements(styles, 'w:docDefaults'):
             styles.remove(defaults)
@@ -58,7 +58,7 @@ class LanguageTests(unittest.TestCase):
         self.assertTrue(docx.get_elements(settings, 'w:updateFields'))
 
     def test_absent_language_preserves_template_settings(self):
-        composer = docx.DocxComposer('docxbuilder/docx/style.docx', False)
+        composer = docx.DocxComposer('sphinxcontrib/docx/docx/style.docx', False)
         original_styles = etree.tostring(composer.style_docx.styles)
         original_settings = etree.tostring(composer.style_docx.settings)
         props, _ = docx.classify_properties({})
@@ -69,7 +69,7 @@ class LanguageTests(unittest.TestCase):
                              original_settings)
 
     def test_default_styles_follow_the_theme_for_east_asian_fonts(self):
-        composer = docx.DocxComposer('docxbuilder/docx/style.docx', False)
+        composer = docx.DocxComposer('sphinxcontrib/docx/docx/style.docx', False)
         styles = composer.style_docx.styles
         for style_id, theme in [
                 ('Title', 'majorEastAsia'), ('TitleChar', 'majorEastAsia'),
@@ -90,7 +90,7 @@ class LanguageTests(unittest.TestCase):
             self.assertIsNone(fonts.get(docx.norm_name('w:hAnsiTheme')))
 
     def test_default_cover_controls_have_neutral_names(self):
-        with zipfile.ZipFile('docxbuilder/docx/style.docx') as template:
+        with zipfile.ZipFile('sphinxcontrib/docx/docx/style.docx') as template:
             document = etree.fromstring(template.read('word/document.xml'))
         aliases = docx.get_elements(document, './/w:alias')
         names = [element.get(docx.norm_name('w:val')) for element in aliases]
@@ -105,7 +105,7 @@ class LanguageTests(unittest.TestCase):
                 ('ja', 'Jpan', '游ゴシック Medium', '游ゴシック Medium'),
                 ('ko', 'Hang', '맑은 고딕', '맑은 고딕')]:
             with self.subTest(language=language):
-                composer = docx.DocxComposer('docxbuilder/docx/style.docx', False)
+                composer = docx.DocxComposer('sphinxcontrib/docx/docx/style.docx', False)
                 props, _ = docx.classify_properties({'language': language})
                 with zipfile.ZipFile(io.BytesIO(composer.asbytes(False, props))) as output:
                     theme = etree.fromstring(output.read('word/theme/theme1.xml'))
@@ -126,7 +126,7 @@ class LanguageTests(unittest.TestCase):
                     namespaces=a), 'Times New Roman')
 
     def test_explicit_custom_template_font_is_preserved(self):
-        composer = docx.DocxComposer('docxbuilder/docx/style.docx', False)
+        composer = docx.DocxComposer('sphinxcontrib/docx/docx/style.docx', False)
         fonts = docx.get_elements(
             composer.style_docx.styles, 'w:style[@w:styleId="Title"]/w:rPr/w:rFonts')[0]
         fonts.set(docx.norm_name('w:eastAsia'), 'Custom Font')

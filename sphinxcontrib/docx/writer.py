@@ -33,8 +33,8 @@ from sphinx.ext import graphviz
 from sphinx.locale import admonitionlabels, _
 from sphinx.util import logging
 
-from docxbuilder import docx
-from docxbuilder.highlight import DocxPygmentsBridge
+from sphinxcontrib.docx import docx
+from sphinxcontrib.docx.highlight import DocxPygmentsBridge
 
 # Is the PIL imaging library installed?
 try:
@@ -872,9 +872,9 @@ class DocxTranslator(nodes.NodeVisitor):
         self._numfig_map = builder.make_numfig_map()
         self._bookmark_id = self._docx.get_max_bookmark_id()
         self._bookmark_id_map = {} # bookmark name => BookmarkStart id
-        self._logger = logging.getLogger('docxbuilder')
+        self._logger = logging.getLogger('sphinxcontrib.docx')
 
-        self._create_docxbuilder_styles()
+        self._create_docx_styles()
         self._bullet_list_id = self._docx.get_bullet_list_num_id('List Bullet')
         bullet_list_indents = self._docx.get_numbering_left('List Bullet')
         if not bullet_list_indents:
@@ -2590,7 +2590,7 @@ class DocxTranslator(nodes.NodeVisitor):
                 self._get_bookmark_name(ref.get('refuri'))))
         return outlines
 
-    def _create_docxbuilder_styles(self):
+    def _create_docx_styles(self):
         self._docx.create_empty_paragraph_style('Transition', 100, True, False)
         self._docx.create_empty_paragraph_style(
             DocxTranslator.TABLE_BOTTOM_MARGIN_STYLE_NAME, 0, False, True)

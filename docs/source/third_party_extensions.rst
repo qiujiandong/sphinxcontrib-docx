@@ -26,8 +26,8 @@ The following example shows how to define the function to handle third party ori
            # Docxbuilder provides useful methods. See Docxbuilder API reference.
            self.visit_image_node(node, alt, get_filepath)
        # Add the visit method to Docxbuilder
-       import docxbuilder
-       translator = docxbuilder.DocxBuilder.default_translator_class
+       import sphinxcontrib.docx
+       translator = sphinxcontrib.docx.DocxBuilder.default_translator_class
        setattr(translator, 'visit_plantuml', docx_visit_plantuml)
 
 .. _`docutils document tree`: http://docutils.sourceforge.net/docs/ref/doctree.html

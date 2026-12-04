@@ -7,7 +7,7 @@ import zipfile
 def create_style_file():
     base_dir = os.path.dirname(os.path.abspath(__file__))
     style_file_path = os.path.normpath(
-            os.path.join(base_dir, 'docxbuilder/docx/style.docx'))
+            os.path.join(base_dir, 'sphinxcontrib/docx/docx/style.docx'))
     print('creating %s' % style_file_path)
     style_file = zipfile.ZipFile(
             style_file_path, mode='w', compression=zipfile.ZIP_DEFLATED)

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-    sphinxcontrib-docxbuilder
+    sphinxcontrib-docx
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
     OpenXML Document Sphinx builder.
@@ -20,7 +20,7 @@ from sphinx.util import logging
 from sphinx.util.docutils import new_document
 from sphinx.util.osutil import ensuredir
 
-from docxbuilder.writer import DocxWriter, DocxTranslator
+from sphinxcontrib.docx.writer import DocxWriter, DocxTranslator
 
 
 class DocxBuilder(Builder):
@@ -32,7 +32,7 @@ class DocxBuilder(Builder):
 
     def init(self):
         self.imagedir = '_images'
-        self._logger = logging.getLogger('docxbuilder')
+        self._logger = logging.getLogger('sphinxcontrib.docx')
         self._docx_documents = []
 
     def get_outdated_docs(self):
@@ -61,7 +61,7 @@ class DocxBuilder(Builder):
     def assemble_doctree(self, master, toctree_only):
         tree = self.env.get_doctree(master)
         if toctree_only:
-            doc = new_document('docxbuilder/builder.py')
+            doc = new_document('sphinxcontrib/docx/builder.py')
             for toctree in tree.traverse(addnodes.toctree):
                 # ids is not assigned to toctree, but to the parent
                 toctree.get('ids').extend(toctree.parent.get('ids'))

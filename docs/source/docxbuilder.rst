@@ -21,7 +21,7 @@ Sphinx 7.4.7 or later in the 7.x series is required.
 Getting Started
 ===============
 
-#. Install docxbuilder::
+#. Install sphinxcontrib-docx::
 
      pip install sphinxcontrib-docx
 

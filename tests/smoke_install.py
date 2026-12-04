@@ -1,5 +1,5 @@
 """Run with an installed wheel using `python -I tests/smoke_install.py`."""
-from importlib import resources
+from importlib import resources, util
 from importlib.metadata import version
 from pathlib import Path
 import tempfile
@@ -10,7 +10,8 @@ from PIL import Image
 from sphinx.application import Sphinx
 
 
-assert (resources.files('docxbuilder.docx') / 'style.docx').is_file()
+assert util.find_spec('docxbuilder') is None
+assert (resources.files('sphinxcontrib.docx.docx') / 'style.docx').is_file()
 with tempfile.TemporaryDirectory() as directory:
     root = Path(directory)
     source = root / 'source'

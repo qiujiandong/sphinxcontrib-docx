@@ -20,7 +20,7 @@ setup(
     long_description=LONG_DESCRIPTION,
     long_description_content_type='text/x-rst',
     license='MIT',
-    license_files=['LICENSE', 'docxbuilder/docx/LICENSE.python-docx'],
+    license_files=['LICENSE', 'sphinxcontrib/docx/docx/LICENSE.python-docx'],
     url='https://github.com/qiujiandong/sphinxcontrib-docx',
     project_urls={
         'Source': 'https://github.com/qiujiandong/sphinxcontrib-docx',
@@ -33,8 +33,7 @@ setup(
     keywords=['sphinx', 'extension', 'docx', 'OpenXML'],
     packages=[
         'sphinxcontrib.docx',
-        'docxbuilder',
-        'docxbuilder.docx',
+        'sphinxcontrib.docx.docx',
     ],
     install_requires=[
         "Sphinx>=7.4.7,<8",
@@ -47,7 +46,7 @@ setup(
     },
     python_requires='>=3.10',
     package_data={
-        'docxbuilder.docx': ['style.docx'],
+        'sphinxcontrib.docx.docx': ['style.docx'],
     },
     classifiers=[
         'Framework :: Sphinx :: Extension',

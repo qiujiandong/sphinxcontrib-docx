@@ -28,7 +28,7 @@ Chinese and Latin fonts
 To create a reusable font template:
 
 #. Run ``python create_style_file.py`` from the repository root if the default
-   ``docxbuilder/docx/style.docx`` file does not exist.
+   ``sphinxcontrib/docx/docx/style.docx`` file does not exist.
 #. Copy that file to ``custom_style.docx`` beside your Sphinx ``conf.py``.
 #. Open the copy in Word. In the Styles pane, modify **Body Text** and set
    its East Asian font to SimSun and its Latin font to Times New Roman.

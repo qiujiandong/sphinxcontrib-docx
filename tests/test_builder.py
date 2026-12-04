@@ -4,7 +4,7 @@ from unittest.mock import Mock
 from docutils import nodes
 from sphinx import addnodes
 
-from docxbuilder.builder import DocxBuilder, insert_all_toctrees
+from sphinxcontrib.docx.builder import DocxBuilder, insert_all_toctrees
 
 
 class BuilderTests(unittest.TestCase):

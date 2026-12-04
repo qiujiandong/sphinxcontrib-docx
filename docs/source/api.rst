@@ -1,9 +1,9 @@
 API Reference
 =============
 
-.. autoclass:: docxbuilder.DocxBuilder
+.. autoclass:: sphinxcontrib.docx.DocxBuilder
    :members:
 
-.. autoclass:: docxbuilder.writer.DocxTranslator
+.. autoclass:: sphinxcontrib.docx.writer.DocxTranslator
    :members:
 

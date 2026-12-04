@@ -6,8 +6,9 @@ Sphinxcontrib-docx is an independently maintained fork of
 `docxbuilder <https://github.com/amedama41/docxbuilder>`_ 1.2.0.
 It builds DOCX documents with language-aware default fonts and template fixes.
 The Sphinx extension name is ``sphinxcontrib.docx``.
-Install this distribution instead of the original ``docxbuilder`` package;
-they provide the same import paths and must not be installed together.
+The implementation and bundled templates live under ``sphinxcontrib.docx``.
+When migrating from upstream, replace ``docxbuilder`` imports with
+``sphinxcontrib.docx`` and update ``extensions`` accordingly.
 
 .. note::
 
@@ -65,7 +66,7 @@ Style file
 ==========
 
 Generated docx file's design is customized by a style file
-(The default style is ``docxbuilder/docx/style.docx``).
+(The default style is ``sphinxcontrib/docx/docx/style.docx``).
 The style file is a docx file, which defines some paragraph,
 character, and table styles.
 
@@ -156,7 +157,7 @@ Release preparation
 ===================
 
 This fork is published as ``sphinxcontrib-docx``, with ``extensions`` set to
-``sphinxcontrib.docx``. Do not install it alongside upstream ``docxbuilder``.
+``sphinxcontrib.docx``. The package no longer provides ``docxbuilder`` imports.
 The PyPI project name must be available to your account; a public name lookup
 cannot guarantee that PyPI will allow registration.
 

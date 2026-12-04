@@ -1,7 +1,7 @@
 import unittest
 
-from docxbuilder import docx
-from docxbuilder.writer import SdtElement, Table
+from sphinxcontrib.docx import docx
+from sphinxcontrib.docx.writer import SdtElement, Table
 
 
 class WriterTests(unittest.TestCase):
@@ -16,7 +16,7 @@ class WriterTests(unittest.TestCase):
         self.assertTrue(docx.get_elements(result, 'w:sdt'))
 
     def test_em_matches_the_assumed_twelve_point_font(self):
-        from docxbuilder.writer import convert_to_twip_size
+        from sphinxcontrib.docx.writer import convert_to_twip_size
 
         self.assertEqual(convert_to_twip_size('1em', 1000),
                          convert_to_twip_size('12pt', 1000))

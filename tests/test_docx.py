@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import zipfile
 
-from docxbuilder.docx.docx import DocxDocument, convert_to_W3CDTF_string
+from sphinxcontrib.docx.docx.docx import DocxDocument, convert_to_W3CDTF_string
 
 
 class DocxTests(unittest.TestCase):
@@ -41,13 +41,13 @@ class DocxTests(unittest.TestCase):
         import io
         from lxml import etree
         from create_style_file import create_style_file
-        from docxbuilder.docx import docx
+        from sphinxcontrib.docx.docx import docx
 
         create_style_file()
         for excluded in [docx.REL_TYPE_FOOTNOTES, docx.REL_TYPE_NUMBERING]:
             with self.subTest(excluded=excluded):
                 template = io.BytesIO()
-                with zipfile.ZipFile('docxbuilder/docx/style.docx') as source:
+                with zipfile.ZipFile('sphinxcontrib/docx/docx/style.docx') as source:
                     with zipfile.ZipFile(template, 'w') as target:
                         for name in source.namelist():
                             data = source.read(name)
@@ -67,7 +67,7 @@ class DocxTests(unittest.TestCase):
 
     def test_collect_numbering_from_header_and_footer(self):
         import io
-        from docxbuilder.docx import docx
+        from sphinxcontrib.docx.docx import docx
 
         contents = io.BytesIO()
         with zipfile.ZipFile(contents, 'w') as archive:
@@ -86,7 +86,7 @@ class DocxTests(unittest.TestCase):
             ]), {98, 99})
 
     def test_table_margin_inheritance_preserves_explicit_zero(self):
-        from docxbuilder.docx import docx
+        from sphinxcontrib.docx.docx import docx
 
         for side in ['left', 'right']:
             with self.subTest(side=side):
@@ -103,7 +103,7 @@ class DocxTests(unittest.TestCase):
                 self.assertEqual(composer.get_table_horizon_margin('ZeroMargin'), expected)
 
     def test_invalid_property_names_are_reported_without_losing_valid_properties(self):
-        from docxbuilder.docx.docx import classify_properties
+        from sphinxcontrib.docx.docx.docx import classify_properties
 
         for key in ['', None, 123, ('tuple',)]:
             with self.subTest(key=key):
@@ -113,7 +113,7 @@ class DocxTests(unittest.TestCase):
                 self.assertEqual(properties['custom'], {})
 
     def test_invalid_last_printed_values_are_reported(self):
-        from docxbuilder.docx.docx import classify_properties
+        from sphinxcontrib.docx.docx.docx import classify_properties
 
         for value in [123, None, True, [], {}, 'not a date']:
             with self.subTest(value=value):
@@ -122,7 +122,7 @@ class DocxTests(unittest.TestCase):
                 self.assertNotIn('lastPrinted', properties['core'])
 
     def test_last_printed_accepts_dates_datetimes_and_strings(self):
-        from docxbuilder.docx.docx import classify_properties
+        from sphinxcontrib.docx.docx.docx import classify_properties
 
         for value, expected in [
                 (datetime.date(2020, 1, 2), '2020-01-02T00:00:00'),
@@ -136,7 +136,7 @@ class DocxTests(unittest.TestCase):
     def test_relationship_collection_handles_cycles_and_shared_targets(self):
         import io
         from lxml import etree
-        from docxbuilder.docx import docx
+        from sphinxcontrib.docx.docx import docx
 
         contents = io.BytesIO()
         with zipfile.ZipFile(contents, 'w') as archive:
@@ -163,7 +163,7 @@ class DocxTests(unittest.TestCase):
         })
 
     def test_footnote_separators_use_valid_types_without_duplicates(self):
-        from docxbuilder.docx import docx
+        from sphinxcontrib.docx.docx import docx
 
         separators = docx.make_element_tree([
             ['w:footnotes'],
@@ -187,7 +187,7 @@ class DocxTests(unittest.TestCase):
         import io
         from lxml import etree
         from create_style_file import create_style_file
-        from docxbuilder.docx import docx
+        from sphinxcontrib.docx.docx import docx
 
         create_style_file()
         old_relation = docx.REL_TYPE_CUSTOM_XML_PROPS
@@ -198,7 +198,7 @@ class DocxTests(unittest.TestCase):
             for namespace in [old_namespace, new_namespace]:
                 with self.subTest(relation=relation, namespace=namespace):
                     template = io.BytesIO()
-                    with zipfile.ZipFile('docxbuilder/docx/style.docx') as source:
+                    with zipfile.ZipFile('sphinxcontrib/docx/docx/style.docx') as source:
                         with zipfile.ZipFile(template, 'w') as target:
                             for name in source.namelist():
                                 data = source.read(name)

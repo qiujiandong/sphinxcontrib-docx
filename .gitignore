@@ -102,5 +102,5 @@ venv.bak/
 
 # mypy
 .mypy_cache/
-docxbuilder/docx/style.docx
+sphinxcontrib/docx/docx/style.docx
 style_file/build/
