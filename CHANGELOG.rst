@@ -1,127 +1,91 @@
-Release 0.1.0 (unreleased)
---------------------------
+Changelog
+=========
 
-* Move the implementation to ``sphinxcontrib.docx``; replace old
-  ``docxbuilder`` imports when migrating from upstream.
+Fork changes generated from Conventional Commits by git-cliff.
+Earlier release notes are preserved in ``CHANGELOG-legacy.rst``.
 
-* First release of the independently maintained sphinxcontrib-docx fork,
-  based on upstream docxbuilder 1.2.0.
-* Add language-aware default text and theme fonts, including Chinese,
-  Japanese, and Korean profiles.
-* Fix template relationships, numbering, footnotes, property validation,
-  and document build errors.
-* Add regression tests, type checks, and safe XML formatting tools.
+Unreleased
+--------------------------------------------------------------------------------
 
-Upstream release history
-========================
+Features
+****************************************
 
-Release 1.2.0 (2020-05-15)
---------------------------
+* **language:** apply document language to DOCX defaults and theme settings (``437857d``)
+* **extension:** expose sphinxcontrib.docx as the Sphinx extension name (``f76bf8b``)
 
-Bug fix
-*******
 
-* Fix broken references.
-* #5: Fix error when List Bullet / List Number styles have no numbering style.
-* Fix error in operating section property without start number.
-* Fix TOC title paragraph.
+Fixes
+****************************************
 
-New features
-************
+* **builder:** propagate failures when assembling child documents (``0a448b1``)
+* **builder:** handle empty output filenames without crashing (``3753882``)
+* **images:** handle scalar image DPI and reject nonpositive values (``2f19eba``)
+* **builder:** match the Sphinx builder write interface (``fa98c1e``)
+* **metadata:** clarify XML tree types and validate document metadata (``7e14efb``)
+* **writer:** clarify writer node types and guard optional content operations (``7560982``)
+* **build:** use the setuptools build command and check packaging scripts (``02ba8b0``)
+* **templates:** handle templates without optional footnote or numbering parts (``fccb479``)
+* **numbering:** resolve inherited numbering paths relative to the document directory (``9679370``)
+* **build:** generate the style template through the compatible build_py hook (``f13ac51``)
+* **tables:** preserve zero table margins when inheriting missing values (``3f75ad7``)
+* **writer:** correct em lengths for the assumed twelve-point body font (``b754960``)
+* **build:** honor the selected Python interpreter in build and upload commands (``0b1a529``)
+* **footnotes:** reuse footnote identifiers for repeated references (``9f577be``)
+* **metadata:** report invalid document properties without aborting classification (``5e3e3b2``)
+* **templates:** skip already visited template relationship targets (``80a1514``)
+* **footnotes:** use the valid separator type when preparing footnotes (``ce8a933``)
+* **templates:** recognize both Custom XML namespace forms in cover templates (``5dbc522``)
+* **fonts:** fix template font overrides and documentation build warnings (``0064e56``)
 
-* Add docx_pagebreak_before_table_of_contents option.
-* Add Horizontal List style for hlist directive.
-* Add docx_style_names to specify user defined styles.
-* Add Image style for image directive.
 
-Enhancement
-***********
+Documentation
+****************************************
 
-* Use OMML tags for equations.
-* Support table width option.
-* Change table margin.
-* #6: Use the first section / page as cover page when missing cover page object.
-* Support math role and directive. This needs math extras_require.
-* Enable to use footnotes in cover page.
+* **fonts:** document reusable Chinese and Latin font templates (``231611d``)
+* **release:** document the fork release and upload procedure (``f38a167``)
+* **license:** add fork maintainer copyright notice (``fc2ed0e``)
+* **config:** simplify Sphinx documentation configuration (``9148f46``)
+* **config:** update documentation configuration to use the fork name (``35f24d2``)
+* document fork maintenance and reorganize the introduction (``d80847b``)
+* **license:** add maintainer copyright to documentation (``f582f15``)
+* clarify upstream project relationships in the introduction (``a820365``)
+* clarify rubric behavior and current image limitations (``ccdb582``)
 
-Release 1.1.5 (2019-09-30)
---------------------------
 
-Bug fix
-*******
+Refactoring
+****************************************
 
-* Fix document broken by multiple references to a same footnote.
-* Fix documentation build error by broken bookmark in Windows.
+* **BREAKING CHANGE:** **package:** move implementation and templates into sphinxcontrib.docx (``3f0904b``)
 
-Release 1.1.4 (2019-09-25)
---------------------------
 
-Bug fix
-*******
+Tests
+****************************************
 
-* Fix broken TOC by conflicts with bookmark IDs in cover page.
+* separate regression tests from TestPyPI uploads (``93f5ecd``)
 
-Enhancement
-***********
 
-* Extend top margin of description table cell in default style for appearance.
+Build
+****************************************
 
-Release 1.1.3 (2019-09-24)
---------------------------
+* **templates:** add safe XML formatting checks for DOCX templates (``4220d49``)
+* **package:** prepare independent sphinxcontrib-docx fork metadata (``735f592``)
+* **BREAKING CHANGE:** **deps:** align supported Python and Sphinx versions with the tested baseline (``243da30``)
+* **release:** build and validate release artifacts with PEP 517 tools (``cf7e0c0``)
+* **metadata:** add maintainer email to package metadata (``88ab3dd``)
+* **docs:** add live documentation preview with sphinx-autobuild (``4a3718f``)
 
-Bug fix
-*******
 
-* Fix an issue that unnecessary table bottom margins are unavailable to deleted.
+CI
+****************************************
 
-Release 1.1.2 (2019-09-23)
---------------------------
+* add a documented compatibility matrix and update Read the Docs (``8baabc9``)
+* **types:** run reproducible Pyright checks locally and in CI (``7765352``)
+* **package:** verify installed release wheels in CI (``f55c443``)
 
-Enhancement
-***********
 
-* Remove unnecessary table bottom margins.
-* Change Japanese default fonts.
-* Disable automatic layout coordination in default Literal Block style.
+Maintenance
+****************************************
 
-Release 1.1.1 (2019-09-16)
---------------------------
-
-Enhancement
-***********
-
-* Support BMP/TIFF/ICO/WEBP image format
-* Rename style id in order to enhance human readability
-* Not to display only table margin paragraph in order to avoid empty page
-
-Release 1.1.0 (2019-08-06)
---------------------------
-
-Bug fix
-*******
-
-* Fix style name for topic and sidebar title
-
-New features
-************
-
-* Add Definition and Legend styles
-* Add docx_update_fields option
-* Add docx_pagebreak_before_file option
-* Add docx-section-portrait-*N* and docx-section-landscape-*N* custom classes.
-* Add docx-rotation-header-*N* custom class.
-* Support raw directive
-* Enable to generate cover page properties
-
-Enhancement
-***********
-
-* Not apply paragraph style to paragraphs in table
-* Suppress field name wrap
-* Not apply center alignment to cells of default field list style
-* Change code highlight color according as pygments_style
-* Enable to specify date object to lastPrinted property
-* Refactor function to classify document properties
-* Enhance style file information extraction
-* Remove incorrect app properties
+* **deps:** remove unused Read the Docs configuration and six dependency (``6ab383e``)
+* **changelog:** manage fork history with git-cliff (``188f5cd``)
 

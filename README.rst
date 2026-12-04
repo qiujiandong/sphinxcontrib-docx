@@ -169,7 +169,8 @@ The PyPI project name must be available to your account; a public name lookup
 cannot guarantee that PyPI will allow registration.
 
 Before a release, update the version in ``setup.py`` and ``docs/source/conf.py``,
-update ``CHANGELOG.rst`` with the release date, and commit the intended changes.
+commit the intended changes, then run ``make changelog``.
+Review the generated ``CHANGELOG.rst`` before publishing.
 Keep the upstream copyright notices and bundled third-party license files.
 The CI workflow builds and tests packages but does not upload them.
 
@@ -223,3 +224,26 @@ version and use a new release directory for subsequent releases. If automated
 publishing is added later, prefer PyPI Trusted Publishing over a stored API token;
 it requires configuring the exact GitHub workflow and publishing environment in
 PyPI before that workflow can upload.
+
+Changelog and commit messages
+============================
+
+Use Conventional Commits: ``type(scope): description``. Common types are
+``feat``, ``fix``, ``docs``, ``refactor``, ``test``, ``build``, ``ci``, and ``chore``.
+The scope is optional. Mark incompatible changes with ``!`` and describe them
+in a ``BREAKING CHANGE:`` footer. Keep signoffs and signed commits.
+
+Generate the fork changelog after committing changes::
+
+   make changelog
+
+This uses ``.venv/bin/git-cliff`` and ``cliff.toml`` to generate reStructuredText.
+Only commits after the upstream baseline ``eaeb610`` are included; that fixed
+baseline does not move when branches change. Non-conventional messages and
+unknown commit types cause generation to fail. Use ``vX.Y.Z`` release tags.
+To preview a release heading, run::
+
+   .venv/bin/git-cliff --config cliff.toml eaeb610..HEAD --tag v0.1.0
+
+``CHANGELOG-legacy.rst`` preserves the previous hand-written history unchanged,
+including the initial fork preparation notes. Do not regenerate or edit it.

@@ -9,3 +9,4 @@ xmlformatter==0.2.9
 build
 twine
 sphinx-autobuild
+git-cliff==2.14.2

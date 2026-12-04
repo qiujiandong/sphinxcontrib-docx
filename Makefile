@@ -1,5 +1,7 @@
 PYTHON ?= python
 DISTDIR ?= dist/release
+GIT_CLIFF ?= .venv/bin/git-cliff
+CHANGELOG_BASE := eaeb610
 
 dist:
 	$(PYTHON) -m build --outdir $(DISTDIR)
@@ -23,6 +25,9 @@ upload: check-dist
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
+changelog:
+	$(GIT_CLIFF) --config cliff.toml $(CHANGELOG_BASE)..HEAD --output CHANGELOG.rst
+
 docs-live:
 	$(PYTHON) -m sphinx_autobuild docs/source build/live-html
 
@@ -38,4 +43,4 @@ check-style:
 upload-testpypi: check-dist
 	$(PYTHON) -m twine upload --repository testpypi $(DISTDIR)/*.whl $(DISTDIR)/*.tar.gz
 
-.PHONY: docs-live dist check-dist clean upload test typecheck format-style check-style upload-testpypi
+.PHONY: changelog docs-live dist check-dist clean upload test typecheck format-style check-style upload-testpypi
