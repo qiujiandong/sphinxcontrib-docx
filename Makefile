@@ -23,6 +23,9 @@ upload: check-dist
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
+docs-live:
+	$(PYTHON) -m sphinx_autobuild docs/source build/live-html
+
 typecheck:
 	$(PYTHON) -m pyright
 
@@ -35,4 +38,4 @@ check-style:
 upload-testpypi: check-dist
 	$(PYTHON) -m twine upload --repository testpypi $(DISTDIR)/*.whl $(DISTDIR)/*.tar.gz
 
-.PHONY: dist check-dist clean upload test typecheck format-style check-style upload-testpypi
+.PHONY: docs-live dist check-dist clean upload test typecheck format-style check-style upload-testpypi

@@ -131,6 +131,13 @@ Set up an isolated environment and run the checks::
 ``make test`` runs local checks only. To publish a test release, use
 ``make upload-testpypi``.
 
+Preview the HTML documentation with automatic rebuilds and browser reloads::
+
+   make docs-live PYTHON=.venv/bin/python
+
+Open http://127.0.0.1:8000 and edit files in ``docs/source``.
+Press Ctrl+C to stop the preview server.
+
 Pyright uses the project-local ``.venv`` through ``pyrightconfig.json``.
 Development dependencies include lxml type declarations and the optional math
 converters so imports can be checked without disabling diagnostics.
