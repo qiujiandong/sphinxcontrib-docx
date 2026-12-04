@@ -23,7 +23,6 @@ import posixpath
 import re
 import time
 import zipfile
-import six
 from lxml import etree
 
 # All Word prefixes / namespace matches used in document.xml & core.xml.
@@ -138,12 +137,12 @@ def parse_tag_list(tag):
         tagname = tag[0]
         taglen = len(tag)
         if taglen > 1:
-            if isinstance(tag[1], six.string_types):
+            if isinstance(tag[1], str):
                 tagtext = tag[1]
             else:
                 attributes = tag[1]
         if taglen > 2:
-            if isinstance(tag[2], six.string_types):
+            if isinstance(tag[2], str):
                 tagtext = tag[2]
             else:
                 attributes = tag[2]
@@ -224,7 +223,7 @@ def convert_to_W3CDTF_string(value): # pylint: disable=invalid-name
         return value.strftime('%Y-%m-%dT%H:%M:%SZ')
     if isinstance(value, datetime.date):
         return value.strftime('%Y-%m-%d')
-    if isinstance(value, six.string_types):
+    if isinstance(value, str):
         for date_format in ('%Y', '%Y-%m', '%Y-%m-%d'):
             try:
                 datetime.datetime.strptime(value, date_format)
@@ -270,8 +269,8 @@ CORE_PROPERTY_KEYS = (
 )
 
 APP_PROPERTY_KEYS = {
-        'Manager': six.string_types,
-        'Company': six.string_types,
+        'Manager': str,
+        'Company': str,
 }
 
 COVER_PAGE_PROPERTY_KEYS = {
@@ -285,9 +284,9 @@ COVER_PAGE_PROPERTY_KEYS = {
 
 CUSTOM_PROPERTY_TYPES = (
         (bool, 'vt:bool', lambda v: str(v).lower()),
-        (six.integer_types, 'vt:i8', str),
+        (int, 'vt:i8', str),
         (float, 'vt:r8', str),
-        (six.string_types, 'vt:lpwstr', str),
+        (str, 'vt:lpwstr', str),
         (datetime.datetime, 'vt:date', convert_to_W3CDTF_string),
 )
 
@@ -303,7 +302,7 @@ def check_core_props(key, value, core_props):
         if isinstance(value, (datetime.datetime, datetime.date)):
             core_props['lastPrinted'] = value.strftime(time_fmt)
         else:
-            if not isinstance(value, six.string_types):
+            if not isinstance(value, str):
                 raise RuntimeError('Invalid value type')
             try:
                 datetime.datetime.strptime(value, time_fmt)
@@ -321,7 +320,7 @@ def check_core_props(key, value, core_props):
         core_props[doctime] = value
         return True
 
-    if isinstance(value, six.string_types):
+    if isinstance(value, str):
         core_props[key] = value
         return True
     if isinstance(value, (list, tuple)):
@@ -359,7 +358,7 @@ def check_cover_page_props(key, value, cover_page_props):
         if value is None:
             raise RuntimeError('Invalid value')
     else:
-        if not isinstance(value, six.string_types):
+        if not isinstance(value, str):
             raise RuntimeError('Invalid value')
     cover_page_props[key] = value
     return True
@@ -377,7 +376,7 @@ def classify_properties(props):
     invalids = {}
     for key, value in props.items():
         try:
-            if not isinstance(key, six.string_types) or not key:
+            if not isinstance(key, str) or not key:
                 raise RuntimeError('Property name must be a nonempty string')
             if check_core_props(key, value, props_map['core']):
                 continue

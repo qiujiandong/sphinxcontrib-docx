@@ -39,7 +39,6 @@ setup(
         "Sphinx>=7.4.7,<8",
         "lxml",
         "pillow",
-        "six",
     ],
     extras_require={
         'math': ['latex2mathml', 'mathml2omml'],

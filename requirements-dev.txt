@@ -1,5 +1,4 @@
 -r requirements.txt
-six
 lxml-stubs==0.5.1
 latex2mathml
 mathml2omml
