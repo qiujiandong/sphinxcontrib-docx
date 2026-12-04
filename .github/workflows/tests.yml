@@ -15,3 +15,13 @@ jobs:
       - run: .venv/bin/python -m pip install -r requirements-dev.txt
       - run: make test PYTHON=.venv/bin/python
       - run: make typecheck PYTHON=.venv/bin/python
+      - run: make check-style PYTHON=.venv/bin/python
+      - run: make dist PYTHON=.venv/bin/python
+      - run: make check-dist PYTHON=.venv/bin/python
+      - run: python -m venv .venv/release-smoke
+      - name: Install the built wheel and optional math dependencies
+        run: |
+          for wheel in dist/release/*.whl; do
+            .venv/release-smoke/bin/python -m pip install "${wheel}[math]"
+          done
+      - run: .venv/release-smoke/bin/python -I tests/smoke_install.py
