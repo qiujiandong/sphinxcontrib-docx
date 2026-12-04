@@ -28,6 +28,7 @@ setup(
         'Documentation': 'https://github.com/qiujiandong/sphinxcontrib-docx#readme',
     },
     maintainer='Jiandong Qiu',
+    maintainer_email='qiujiandong1998@gmail.com',
     author='amedama41',
     author_email='kamo.devel41@gmail.com',
     keywords=['sphinx', 'extension', 'docx', 'OpenXML'],
