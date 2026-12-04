@@ -151,3 +151,67 @@ untouched. This checks XML syntax and formatting, not the OOXML schema.
 
 After formatting, rebuild ``style.docx`` with
 ``.venv/bin/python create_style_file.py``.
+
+Release preparation
+===================
+
+This fork is published as ``sphinxcontrib-docx``, while ``extensions`` still
+uses ``docxbuilder``. Do not install it alongside upstream ``docxbuilder``.
+The PyPI project name must be available to your account; a public name lookup
+cannot guarantee that PyPI will allow registration.
+
+Before a release, update the version in ``setup.py`` and ``docs/source/conf.py``,
+update ``CHANGELOG.rst`` with the release date, and commit the intended changes.
+Keep the upstream copyright notices and bundled third-party license files.
+The CI workflow builds and tests packages but does not upload them.
+
+Use a fresh directory for each release so old distributions cannot be uploaded
+by accident. For the initial 0.1.0 release::
+
+   .venv/bin/python -m pip install -r requirements-dev.txt
+   make test PYTHON=.venv/bin/python
+   make typecheck PYTHON=.venv/bin/python
+   make check-style PYTHON=.venv/bin/python
+   make dist PYTHON=.venv/bin/python DISTDIR=dist/release-0.1.0
+   make check-dist PYTHON=.venv/bin/python DISTDIR=dist/release-0.1.0
+
+``make dist`` uses an isolated PEP 517 build: it creates a source archive and
+builds the wheel from that archive, exercising the packaged template generator.
+``make check-dist`` checks existing artifacts without rebuilding them.
+
+Test installation from the wheel, including optional math support::
+
+   python3 -m venv .venv/release-smoke
+   for wheel in dist/release-0.1.0/*.whl; do
+     .venv/release-smoke/bin/python -m pip install "${wheel}[math]"
+   done
+   .venv/release-smoke/bin/python -I tests/smoke_install.py
+
+The ``-I`` flag prevents the checkout and ``PYTHONPATH`` from masking missing
+files in the installed package. The smoke test checks the bundled template,
+pictures, code, math, and Chinese language settings. Normal DOCX generation
+does not need Graphviz; documents containing Graphviz directives require the
+system ``dot`` executable separately.
+
+Create PyPI and TestPyPI accounts as needed, verify the email addresses, enable
+2FA, and confirm project ownership. For manual Twine uploads, use API tokens
+through its interactive prompt or your credential manager; do not commit
+credentials. PyPI and TestPyPI are separate services with separate credentials.
+See `PyPI publishing <https://docs.pypi.org/publishing/publishing-to-pypi/>`_
+and `TestPyPI <https://packaging.python.org/en/latest/guides/using-testpypi/>`_.
+
+First upload the reviewed artifacts to TestPyPI::
+
+   make upload-testpypi PYTHON=.venv/bin/python DISTDIR=dist/release-0.1.0
+
+Check the project description and installation there. After reviewing the same
+artifacts, explicitly upload them to PyPI::
+
+   make upload PYTHON=.venv/bin/python DISTDIR=dist/release-0.1.0
+
+The upload targets validate existing files and neither clean nor rebuild them.
+Do not reuse a published version or replace the files after validation. Bump the
+version and use a new release directory for subsequent releases. If automated
+publishing is added later, prefer PyPI Trusted Publishing over a stored API token;
+it requires configuring the exact GitHub workflow and publishing environment in
+PyPI before that workflow can upload.
