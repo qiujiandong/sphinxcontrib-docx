@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-project = 'Docxbuilder Documentation'
+project = 'sphinxcontrib-docx Documentation'
 copyright = '2019, amedama41'
 author = 'amedama41'
 release = '0.1.0'
@@ -21,12 +21,12 @@ numfig = True
 numfig_secnum_depth = 2
 
 docx_documents = [
-    ('index', 'docxbuilder.docx', {
+    ('index', 'sphinxcontrib-docx.docx', {
         'title': project,
         'creator': author,
-        'subject': 'A document of Sphinx Docxbuilder extension',
+        'subject': 'Documentation for the sphinxcontrib-docx extension',
         'created': '2019-08-04',
-        'keywords': ['Sphinx', 'Docxbuilder', 'Office Word'],
+        'keywords': ['Sphinx', 'sphinxcontrib-docx', 'Office Word'],
         'publishDate': datetime.date.today(),
         'version': release,
     }, True),
