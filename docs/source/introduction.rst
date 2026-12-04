@@ -19,7 +19,7 @@ Sphinx 7.4.7 or later in the 7.x series is required.
 .. _`sphinx-docxbuilder`: https://bitbucket.org/haraisao/sphinx-docxbuilder/
 
 Getting Started
-===============
+---------------
 
 #. Install sphinxcontrib-docx::
 
@@ -42,7 +42,7 @@ Getting Started
      make docx # or sphinx-build -b docx path/to/source path/to/output
 
 Usage
-=====
+-----
 
 Docxbuilder defines the below configurations to specify the style file or to
 customize the docx document properties.
@@ -179,7 +179,7 @@ These configurations can be added to ``conf.py``::
   docx_pagebreak_before_section = 1
 
 Notes
-=====
+-----
 
 If the title of a rubiric directive is "Footnotes", Docxbuilder ignores the title as the latex write does
 (see `sphinx documents`_).
@@ -187,7 +187,7 @@ If the title of a rubiric directive is "Footnotes", Docxbuilder ignores the titl
 .. _`sphinx documents`: http://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-rubric
 
 TODO
-====
+----
 
 * Support URL path for image path.
 * Support image vertical alignment options.
