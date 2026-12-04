@@ -1,11 +1,10 @@
 :tocdepth: 2
 
-Release history
-===============
-
 .. include:: ../../CHANGELOG.rst
 
-Legacy release history
-----------------------
+----
+
+.. note::
+    The following release notes are preserved from the upstream docxbuilder project.
 
 .. include:: ../../CHANGELOG-legacy.rst
