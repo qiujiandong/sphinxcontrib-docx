@@ -1305,12 +1305,24 @@ class DocxDocument: # pylint: disable=too-many-public-methods
         return get_elements(self.numbering, elem_tag)
 
     def get_indent(self, style_id):
-        ind_elems = get_elements(
-            self.styles,
-            '/w:styles/w:style[@w:styleId="%s"]/w:pPr/w:ind' % style_id)
-        if not ind_elems:
+        if self.styles is None:
             return None
-        return get_left(ind_elems[0])
+        styles = {style.get(norm_name('w:styleId')): style
+                  for style in get_elements(self.styles, 'w:style')}
+        visited = set()
+        while style_id is not None and style_id not in visited:
+            visited.add(style_id)
+            style = styles.get(style_id)
+            if style is None:
+                break
+            indents = get_elements(style, 'w:pPr/w:ind')
+            if indents:
+                indent = indents[0]
+                if any(norm_name(name) in indent.attrib for name in ('w:left', 'w:start')):
+                    return get_left(indent)
+            based_on = get_elements(style, 'w:basedOn')
+            style_id = based_on[0].get(norm_name('w:val')) if based_on else None
+        return None
 
 ##########
 

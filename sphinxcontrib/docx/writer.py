@@ -727,7 +727,7 @@ class LiteralBlockTable(TableElement):
             para1_props = docx.get_paragraph_properties(org_row[0][0])
             para1_props.extend([spacing, lineno_border])
             para1 = docx.make_paragraph(
-                None, None, style_id, 'right', False, keep_next, None,
+                0, None, style_id, 'right', False, keep_next, None,
                 properties=para1_props)
             para1.extend(docx.get_paragraph_contents(org_row[0][0]))
             cell1.append(para1)
@@ -738,7 +738,7 @@ class LiteralBlockTable(TableElement):
             para2_props = docx.get_paragraph_properties(org_row[1][0])
             para2_props.extend([no_spacing, border.get(index, middle_border)])
             para2 = docx.make_paragraph(
-                None, None, style_id, None, False, False, None,
+                0, None, style_id, None, False, False, None,
                 properties=para2_props)
             para2.extend(docx.get_paragraph_contents(org_row[1][0]))
             cell2.append(para2)
@@ -948,6 +948,12 @@ class DocxTranslator(nodes.NodeVisitor):
                 continue
             self._doc_stack[-1].append(BookmarkEnd(bookmark_id))
 
+    def _get_paragraph_indent(self, style_id, indent):
+        if indent is None:
+            return None
+        style_indent = self._docx.style_docx.get_indent(style_id)
+        return indent + int(style_indent or 0)
+
     def _make_paragraph(
             self, indent=None, right_indent=None, style=None, align=None,
             keep_lines=False, keep_next=False,
@@ -963,6 +969,8 @@ class DocxTranslator(nodes.NodeVisitor):
             style_kind = Paragraph.DEFAULT_STYLE
         if align == 'default':
             align = 'center'
+        if list_info is None:
+            indent = self._get_paragraph_indent(style_id, indent)
         return Paragraph(
             indent, right_indent, style_id, style_kind, align,
             keep_lines, keep_next, list_info, preserve_space)
@@ -1452,6 +1460,7 @@ class DocxTranslator(nodes.NodeVisitor):
             linenos=linenos, opts=opts, location=node, **highlight_args)
         style_id = self._docx.get_style_id('Literal Block', 'paragraph')
         ctx = self._ctx_stack[-1]
+        indent = self._get_paragraph_indent(style_id, ctx.indent)
         if linenos:
             table_width = ctx.paragraph_width
             border_info = self._docx.get_border_info(style_id, 'top')
@@ -1464,11 +1473,11 @@ class DocxTranslator(nodes.NodeVisitor):
             block = LiteralBlockTable(
                 highlighted, top_space, style_id,
                 (table_width, float(table_width) / ctx.width),
-                ctx.indent, keep_lines)
+                indent, keep_lines)
         else:
             block = LiteralBlock(
                 highlighted, style_id,
-                ctx.indent, ctx.right_indent, keep_lines)
+                indent, ctx.right_indent, keep_lines)
         self._doc_stack.append(block)
         raise nodes.SkipChildren
 

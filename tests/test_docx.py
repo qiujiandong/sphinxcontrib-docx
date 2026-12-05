@@ -8,6 +8,22 @@ from sphinxcontrib.docx.docx.docx import DocxDocument, convert_to_W3CDTF_string
 
 
 class DocxTests(unittest.TestCase):
+    def test_style_indent_inherits_without_losing_explicit_zero(self):
+        from lxml import etree
+        document = DocxDocument.__new__(DocxDocument)
+        document.styles = etree.fromstring(b'''<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+          <w:style w:styleId="Base"><w:pPr><w:ind w:left="360"/></w:pPr></w:style>
+          <w:style w:styleId="Child"><w:basedOn w:val="Base"/><w:pPr><w:ind w:right="100"/></w:pPr></w:style>
+          <w:style w:styleId="Zero"><w:basedOn w:val="Base"/><w:pPr><w:ind w:left="0"/></w:pPr></w:style>
+          <w:style w:styleId="Start"><w:pPr><w:ind w:start="240"/></w:pPr></w:style>
+          <w:style w:styleId="CycleA"><w:basedOn w:val="CycleB"/></w:style>
+          <w:style w:styleId="CycleB"><w:basedOn w:val="CycleA"/></w:style>
+        </w:styles>''')
+        for style, expected in [('Child', '360'), ('Zero', '0'), ('Start', '240'),
+                                ('CycleA', None), ('Missing', None), (None, None)]:
+            with self.subTest(style=style):
+                self.assertEqual(document.get_indent(style), expected)
+
     def test_timezone_without_offset_is_treated_as_local(self):
         class LocalTimezone(datetime.tzinfo):
             def utcoffset(self, value):
