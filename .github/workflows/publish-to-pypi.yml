@@ -30,6 +30,23 @@ jobs:
           pip install
           build
           --user
+      - name: Set development build version
+        if: github.ref_type != 'tag'
+        shell: python
+        run: |
+          from datetime import datetime, timezone
+          import os
+          from pathlib import Path
+          import re
+
+          path = Path('setup.py')
+          source = path.read_text(encoding='utf-8')
+          timestamp = datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')
+          suffix = f".dev{timestamp}{os.environ['GITHUB_RUN_NUMBER']}"
+          source, count = re.subn(r"\.dev[0-9]+(?=['\"])", suffix, source)
+          if count != 1:
+              raise SystemExit('Expected one development version in setup.py')
+          path.write_text(source, encoding='utf-8')
       - name: Build a wheel and a source distribution
         run: python3 -m build
       - name: Store the distribution packages
