@@ -1341,7 +1341,9 @@ class DocxTranslator(nodes.NodeVisitor):
             right_indent = self._ctx_stack[-1].right_indent
             align = None
         self._doc_stack.append(self._make_paragraph(
-            indent, right_indent, style, align, keep_next=True))
+            indent, right_indent, style, align,
+            keep_next=not (isinstance(node.parent, nodes.table)
+                           and self._builder.config.docx_table_caption_position == 'below')))
         if title_num is not None:
             self._doc_stack[-1].add_text(title_num)
 
@@ -1548,6 +1550,11 @@ class DocxTranslator(nodes.NodeVisitor):
         self._append_bookmark_end(node.get('ids', []))
 
     def visit_table(self, node):
+        if self._builder.config.docx_table_caption_position == 'below':
+            for title in list(node.children):
+                if isinstance(title, nodes.title):
+                    node.remove(title)
+                    node.append(title)
         if self._is_landscape_table(node):
             self._set_page_oriented()
         self._append_bookmark_start(node.get('ids', []))

@@ -16,6 +16,7 @@ from docutils import nodes
 from docutils.io import BinaryFileOutput
 from sphinx import addnodes
 from sphinx.builders import Builder
+from sphinx.errors import ConfigError
 from sphinx.util import logging
 from sphinx.util.docutils import new_document
 from sphinx.util.osutil import ensuredir
@@ -31,6 +32,8 @@ class DocxBuilder(Builder):
     default_translator_class = DocxTranslator
 
     def init(self):
+        if self.config.docx_table_caption_position not in ('above', 'below'):
+            raise ConfigError("docx_table_caption_position must be 'above' or 'below'")
         self.imagedir = '_images'
         self._logger = logging.getLogger('sphinxcontrib.docx')
         self._docx_documents = []

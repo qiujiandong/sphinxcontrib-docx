@@ -163,6 +163,10 @@ The following settings control the document properties and layout.
   remain visible unless the toctree itself has ``:hidden:``. This also applies
   when generating multiple DOCX files or using ``toctree_only``.
   Default: ``False``.
+**docx_table_caption_position**
+  Place table captions ``'above'`` or ``'below'`` their tables. Caption
+  numbering, inline formatting and alignment are preserved.
+  Default: ``'above'``.
 **docx_table_options**
   A dictionary with table layout options.
   The following options are supported.

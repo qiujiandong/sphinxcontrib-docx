@@ -79,3 +79,49 @@ class OutputOptionsTests(unittest.TestCase):
                         self.assertIn(root_caption, captions)
                         self.assertEqual(len(captions), 1 if hide else count)
                         self.assertIn('LEAF_BODY', document.xpath('//w:t/text()', namespaces=NS))
+
+    def test_table_caption_position_preserves_content_and_bookmarks(self):
+        files = {'index.rst': '''Root
+====
+
+.. _sample-table:
+
+.. list-table:: CAPTION *styled*
+   :header-rows: 1
+   :align: right
+
+   * - HEADER_A
+     - HEADER_B
+   * - CELL_A
+     - CELL_B
+
+AFTER_TABLE
+
+.. note::
+
+   .. list-table:: NESTED_CAPTION
+
+      * - NESTED_CELL
+
+.. list-table::
+
+   * - UNTITLED_CELL
+'''}
+        for option, below in [('', False), ("docx_table_caption_position = 'above'\n", False),
+                               ("docx_table_caption_position = 'below'\n", True)]:
+            with self.subTest(option=option):
+                document = self.build(files, 'numfig = True\n' + option)['Options.docx']
+                for marker, title in [('CELL_A', 'Table 1 CAPTION styled'),
+                                       ('NESTED_CELL', 'Table 2 NESTED_CAPTION')]:
+                    table = document.xpath('//w:tbl[.//w:t[text()=$text]]', namespaces=NS, text=marker)[-1]
+                    captions = table.getparent().xpath('w:p[w:pPr/w:pStyle/@w:val="TableCaption"]', namespaces=NS)
+                    caption = next(p for p in captions if ''.join(p.xpath('.//w:t/text()', namespaces=NS)) == title)
+                    siblings = list(table.getparent())
+                    self.assertEqual(siblings.index(caption) > siblings.index(table), below)
+                    if marker == 'CELL_A':
+                        self.assertTrue(caption.xpath('.//w:i', namespaces=NS))
+                        self.assertEqual(table.xpath('string(w:tblPr/w:jc/@w:val)', namespaces=NS), 'right')
+                self.assertEqual(len(document.xpath('//w:tbl[.//w:t[text()="UNTITLED_CELL"]]', namespaces=NS)), 1)
+                starts = document.xpath('//w:bookmarkStart/@w:id', namespaces=NS)
+                ends = document.xpath('//w:bookmarkEnd/@w:id', namespaces=NS)
+                self.assertCountEqual(starts, ends)

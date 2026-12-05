@@ -3,11 +3,18 @@ from unittest.mock import Mock
 
 from docutils import nodes
 from sphinx import addnodes
+from sphinx.errors import ConfigError
 
 from sphinxcontrib.docx.builder import DocxBuilder, insert_all_toctrees
 
 
 class BuilderTests(unittest.TestCase):
+    def test_invalid_table_caption_position_is_rejected(self):
+        builder = Mock()
+        builder.config.docx_table_caption_position = 'sideways'
+        with self.assertRaisesRegex(ConfigError, 'docx_table_caption_position'):
+            DocxBuilder.init(builder)
+
     def test_child_transform_failure_is_not_silently_ignored(self):
         tree = nodes.document('', '')
         tree += addnodes.toctree(includefiles=['broken'])
