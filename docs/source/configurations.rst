@@ -123,6 +123,12 @@ The following settings control the document properties and layout.
   choices in custom templates are preserved when setting the document language.
   See :doc:`customization` for more examples.
 
+  The ``Literal Block`` paragraph style controls code-block backgrounds,
+  including blocks with line numbers. ``pygments_style`` controls syntax colors
+  and emphasized-line highlighting. Choose a light syntax theme such as
+  ``pygments_style = 'default'`` for a light template background, or a dark
+  theme for a dark background.
+
 **docx_coverpage**
   If true, a cover page is inserted as the first page from the style file.
   If no cover page is found on the style file, no cover page is inserted.

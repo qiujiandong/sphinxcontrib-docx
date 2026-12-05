@@ -134,3 +134,35 @@ A paragraph separating the code blocks.
                     widths = [int(value) for value in table.xpath('w:tblGrid/w:gridCol/@w:w', namespaces=NS)]
                     self.assertAlmostEqual(widths[1] / widths[0], 4, places=2)
                     self.assertEqual(table.xpath('string(w:tblPr/w:jc/@w:val)', namespaces=NS), 'right')
+
+    def test_code_background_comes_from_template_and_keeps_highlighting(self):
+        properties = self.style('Literal Block').find(W + 'pPr')
+        properties.find(W + 'shd').set(W + 'fill', '00FF00')
+        document = self.build('''.. code-block:: python
+   :emphasize-lines: 1
+
+   print("PLAIN_BACKGROUND")
+
+.. code-block:: python
+   :linenos:
+   :emphasize-lines: 1
+
+   print("LINENO_BACKGROUND")
+
+.. parsed-literal::
+
+   *PARSED_BACKGROUND*
+''')
+        for marker in ('PLAIN_BACKGROUND', 'LINENO_BACKGROUND', 'PARSED_BACKGROUND'):
+            with self.subTest(marker=marker):
+                paragraph = document.xpath('//w:p[contains(string(.), $text)]', namespaces=NS, text=marker)[0]
+                self.assertEqual(paragraph.xpath('string(w:pPr/w:pStyle/@w:val)', namespaces=NS), 'LiteralBlock')
+                self.assertFalse(paragraph.xpath('w:pPr/w:shd', namespaces=NS))
+                if marker != 'PARSED_BACKGROUND':
+                    self.assertTrue(paragraph.xpath('.//w:rPr/w:color', namespaces=NS))
+                    self.assertTrue(paragraph.xpath('.//w:rPr/w:highlight', namespaces=NS))
+                if marker == 'LINENO_BACKGROUND':
+                    self.assertFalse(paragraph.xpath('ancestor::w:tbl[1]//w:pPr/w:shd', namespaces=NS))
+        with zipfile.ZipFile(self.root / 'out' / 'Layout.docx') as output:
+            styles = etree.fromstring(output.read('word/styles.xml'))
+        self.assertEqual(styles.xpath('string(w:style[@w:styleId="LiteralBlock"]/w:pPr/w:shd/@w:fill)', namespaces=NS), '00FF00')
