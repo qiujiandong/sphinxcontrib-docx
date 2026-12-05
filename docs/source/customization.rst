@@ -1,7 +1,7 @@
 Customization Style
 ===================
 
-Docxbuilder provides two ways to customize generated documents.
+sphinxcontrib-docx provides two ways to customize generated documents.
 The one is style file, and another is class based customization.
 
 Style file
@@ -18,7 +18,7 @@ The inherited properties are
 The contents in the style file are ignored.
 
 If you want to change these properties, you must create a new style file.
-The lists of styles used by Docxbuilder, see :numref:`document_style_section`.
+The lists of styles used by sphinxcontrib-docx, see :numref:`document_style_section`.
 About cover page, see :numref:`coverpage_section`.
 About section settings, see :numref:`section_settings_section`.
 
@@ -60,7 +60,7 @@ Document style
 ^^^^^^^^^^^^^^
 
 In OpenXML, there are multiple style types.
-Docxbuilder uses character, paragraph, and table styles.
+sphinxcontrib-docx uses character, paragraph, and table styles.
 The character styles are described in :numref:`character_style_table`,
 the paragraph styles are described in :numref:`paragraph_style_table`,
 and the table styles are described in :numref:`table_style_table`.
@@ -250,7 +250,7 @@ and the table styles are described in :numref:`table_style_table`.
 .. rubric:: Style automatic generation
 
 If some styles are not defined in the style file,
-Docxbuilder automatically generate the styles from other defined styles.
+sphinxcontrib-docx automatically generate the styles from other defined styles.
 :numref:`based_paragraph_style_figure` and :numref:`based_table_style_figure`
 represents which style is generated from which style.
 
@@ -393,7 +393,7 @@ Cover page
 ^^^^^^^^^^
 
 If ``docx_coverpage`` is true, the cover page of the style file is inserted into the generated document.
-Docxbuilder treat the first structured document tag with "Cover Pages" docPartGallery as the cover page.
+sphinxcontrib-docx treat the first structured document tag with "Cover Pages" docPartGallery as the cover page.
 If no tag is found, the contents far to the first section break are used as the cover page.
 If no section break is found, the contents far to the first page break are used as the cover page.
 
@@ -411,9 +411,9 @@ Section settings
 The generated document inherits the section settings from the style file.
 The settings includes header, footer, page size, page margins, page borders, and so on.
 
-If the style file includes multiple sections, Docxbuilder apply the first section.
+If the style file includes multiple sections, sphinxcontrib-docx apply the first section.
 If you want to apply other section from the middle of the document,
-use :ref:`Docxbuilder custom class <class_based_customization_section>`.
+use :ref:`sphinxcontrib-docx custom class <class_based_customization_section>`.
 In the bellow example, section A and C use the first section settings,
 and section B uses the second section settings.
 
@@ -446,8 +446,8 @@ and section B uses the second section settings.
 Class based customization
 -------------------------
 
-Docxbuilder provides class based customization.
-Elements with special classes which has "docx-" prefix, are arranged based on the specified class by Docxbuilder.
+sphinxcontrib-docx provides class based customization.
+Elements with special classes which has "docx-" prefix, are arranged based on the specified class by sphinxcontrib-docx.
 
 In the bellow example, the table is arranged in landscape page.
 This is useful for tables with many columns, or horizontally long figures.

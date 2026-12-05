@@ -1,7 +1,7 @@
 :Copyright: 2019 by amedama41; 2026 by Jiandong Qiu
 :Licence: MIT Licence
 
-.. Docxbuilder Documentation documentation master file, created by
+.. sphinxcontrib-docx documentation master file
    sphinx-quickstart on Sun Aug  4 15:50:10 2019.
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.

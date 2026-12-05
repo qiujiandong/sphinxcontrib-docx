@@ -1,9 +1,9 @@
 Introduction
 ============
 
-Docxbuilder is a builder extension for `Sphinx`_.
-This builder enables to generate a Office OpenXML (OOXML) document with "docx" file extension.
-The generation does not needs Office World.
+sphinxcontrib-docx is a builder extension for `Sphinx`_ that generates
+Office OpenXML (OOXML) documents with a ``.docx`` file extension.
+It does not require Microsoft Word.
 
 .. note::
 

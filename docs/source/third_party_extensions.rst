@@ -1,10 +1,10 @@
 Cooperation with Third Party Extensions
 =======================================
 
-Docxbuilder supports third party extensions which generate well-formed `docutils document tree`_
+sphinxcontrib-docx supports third party extensions which generate well-formed `docutils document tree`_
 
 However, there are some extensions to generate the tree with their original docutils nodes.
-Because Docxbuilder does not support the nodes, the all nodes are ignored when building the document.
+Because sphinxcontrib-docx does not support the nodes, the all nodes are ignored when building the document.
 If you want to include the extension contents into the document,
 you must define the function to handle the node in ``conf.py``.
 
@@ -23,9 +23,9 @@ The following example shows how to define the function to handle third party ori
                _, filepath = plantuml.render_plantuml(self, node, 'png')
                return filepath
            alt = node.get('alt', (node['uml'], None))
-           # Docxbuilder provides useful methods. See Docxbuilder API reference.
+           # sphinxcontrib-docx provides useful methods. See the API reference.
            self.visit_image_node(node, alt, get_filepath)
-       # Add the visit method to Docxbuilder
+       # Add the visit method to the DOCX translator
        import sphinxcontrib.docx
        translator = sphinxcontrib.docx.DocxBuilder.default_translator_class
        setattr(translator, 'visit_plantuml', docx_visit_plantuml)

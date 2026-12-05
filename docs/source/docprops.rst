@@ -1,12 +1,12 @@
 Document Properties
 ===================
 
-Docxbuilder is enable to embed document properties into the generated document.
+sphinxcontrib-docx can embed document properties into the generated document.
 The document properties can be referenced from the cover page (Use Quick Parts of Office Word).
 
 The document properties is defined by **docx_documents's docproperties** configuration.
 The docproperties is a dictionary from property name to the value.
-Docxbuilder treats some names as the properties defined by OOXML.
+sphinxcontrib-docx treats some names as the properties defined by OOXML.
 
 Property names included in the below list are used as the Core Properties [ECMA376]_.
 
