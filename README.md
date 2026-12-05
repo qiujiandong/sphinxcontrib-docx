@@ -69,7 +69,7 @@ For existing projects, language and font settings, and custom templates, see
 
 ## Development
 
-See the [development guide](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/CONTRIBUTING.md)
+See the [development guide](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/docs/source/develop.rst)
 for environment setup, checks, live documentation preview, template maintenance,
 commit conventions, and release procedures.
 

@@ -35,8 +35,10 @@ Development and issue tracking for this fork take place in the
    :caption: Contents
 
    introduction
+   configurations
    customization
    docprops
    third_party_extensions
+   develop
    api
-   release_history
+   changelog

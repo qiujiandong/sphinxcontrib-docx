@@ -1,4 +1,4 @@
-Cooperation with third party extensions
+Cooperation with Third Party Extensions
 =======================================
 
 Docxbuilder supports third party extensions which generate well-formed `docutils document tree`_

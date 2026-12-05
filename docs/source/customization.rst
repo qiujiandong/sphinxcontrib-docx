@@ -1,5 +1,5 @@
-Customization of the document
-=============================
+Customization Style
+===================
 
 Docxbuilder provides two ways to customize generated documents.
 The one is style file, and another is class based customization.

@@ -1,4 +1,4 @@
-Document properties
+Document Properties
 ===================
 
 Docxbuilder is enable to embed document properties into the generated document.
