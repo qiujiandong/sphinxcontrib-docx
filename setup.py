@@ -36,6 +36,11 @@ setup(
         'sphinxcontrib.docx',
         'sphinxcontrib.docx.docx',
     ],
+    entry_points={
+        'console_scripts': [
+            'sphinx-docx-quickstart=sphinxcontrib.docx.quickstart:main',
+        ],
+    },
     install_requires=[
         "Sphinx>=4.2.0",
         "lxml",

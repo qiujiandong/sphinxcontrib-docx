@@ -3,6 +3,8 @@ from importlib import resources, util
 from importlib.metadata import version
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import zipfile
 
 from lxml import etree
@@ -38,3 +40,17 @@ with tempfile.TemporaryDirectory() as directory:
         ns = {'w': 'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
         assert settings.xpath('string(w:themeFontLang/@w:eastAsia)', namespaces=ns) == 'zh-CN'
 print('Installed package smoke test passed:', version('sphinxcontrib-docx'))
+
+with tempfile.TemporaryDirectory() as directory:
+    target = Path(directory) / 'preview project'
+    executable = 'sphinx-docx-quickstart.exe' if sys.platform == 'win32' else 'sphinx-docx-quickstart'
+    command = Path(sys.executable).with_name(executable)
+    subprocess.run([str(command), str(target), '--language', 'zh_CN'],
+                   check=True, capture_output=True, text=True)
+    subprocess.run([sys.executable, '-I', '-m', 'sphinx', '-b', 'docx', '-W',
+                    str(target / 'source'), str(target / 'build')],
+                   check=True, capture_output=True, text=True)
+    with zipfile.ZipFile(target / 'build' / 'preview.docx') as document:
+        assert document.testzip() is None
+        assert 'Hello, DOCX!' in document.read('word/document.xml').decode()
+print('Installed quickstart command and generated project build passed')
