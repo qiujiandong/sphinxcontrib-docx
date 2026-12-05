@@ -25,7 +25,7 @@ setup(
     project_urls={
         'Source': 'https://github.com/qiujiandong/sphinxcontrib-docx',
         'Issues': 'https://github.com/qiujiandong/sphinxcontrib-docx/issues',
-        'Documentation': 'https://github.com/qiujiandong/sphinxcontrib-docx#readme',
+        'Documentation': 'https://qiujiandong.github.io/sphinxcontrib-docx/',
     },
     maintainer='Jiandong Qiu',
     maintainer_email='qiujiandong1998@gmail.com',

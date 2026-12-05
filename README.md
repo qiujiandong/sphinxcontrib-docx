@@ -1,3 +1,10 @@
+[![Tests](https://github.com/qiujiandong/sphinxcontrib-docx/actions/workflows/tests.yml/badge.svg?branch=develop)](https://github.com/qiujiandong/sphinxcontrib-docx/actions/workflows/tests.yml)
+[![Documentation](https://github.com/qiujiandong/sphinxcontrib-docx/actions/workflows/docs.yml/badge.svg?branch=main)](https://qiujiandong.github.io/sphinxcontrib-docx/)
+[![PyPI](https://img.shields.io/pypi/v/sphinxcontrib-docx)](https://pypi.org/project/sphinxcontrib-docx/)
+[![Python](https://img.shields.io/badge/Python-%3E%3D3.11-blue?logo=python&logoColor=white)](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/setup.py)
+[![Sphinx](https://img.shields.io/badge/Sphinx-%3E%3D4.2.0-blue?logo=sphinx&logoColor=white)](https://www.sphinx-doc.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/LICENSE)
+
 # sphinxcontrib-docx
 
 Generate Word documents from Sphinx documentation, without requiring Microsoft
@@ -59,7 +66,7 @@ The initializer accepts `--project`, `--author`, and `--language` (default: `en`
 It uses the bundled template and refuses to modify a nonempty directory.
 
 For existing projects, language and font settings, and custom templates, see
-[Configurations](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/docs/source/configurations.rst).
+[Configurations](https://qiujiandong.github.io/sphinxcontrib-docx/configurations.html).
 
 ## Known limitations
 
@@ -69,7 +76,7 @@ For existing projects, language and font settings, and custom templates, see
 
 ## Development
 
-See the [development guide](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/docs/source/develop.rst)
+See the [development guide](https://qiujiandong.github.io/sphinxcontrib-docx/develop.html)
 for environment setup, checks, live documentation preview, template maintenance,
 commit conventions, and release procedures.
 
