@@ -4,7 +4,7 @@ Changelog
 Fork changes generated from Conventional Commits by git-cliff.
 Earlier release notes are preserved in ``CHANGELOG-legacy.rst``.
 
-Unreleased
+v0.1.0 (2026-12-05)
 --------------------------------------------------------------------------------
 
 Features
@@ -12,6 +12,10 @@ Features
 
 * **language:** apply document language to DOCX defaults and theme settings (``437857d``)
 * **extension:** expose sphinxcontrib.docx as the Sphinx extension name (``f76bf8b``)
+* **quickstart:** scaffold a minimal DOCX preview project (``5889680``)
+* **writer:** add option to hide section numbers (``eeb4a1e``)
+* **writer:** hide subtoctrees relative to each DOCX root (``adaa9aa``)
+* **tables:** make caption placement configurable (``2326d95``)
 
 
 Fixes
@@ -36,6 +40,9 @@ Fixes
 * **footnotes:** use the valid separator type when preparing footnotes (``ce8a933``)
 * **templates:** recognize both Custom XML namespace forms in cover templates (``5dbc522``)
 * **fonts:** fix template font overrides and documentation build warnings (``0064e56``)
+* **styles:** preserve inherited paragraph and code block indentation (``ca3d912``)
+* **tables:** emit fixed layout for explicitly sized tables (``1544b31``)
+* **highlight:** inherit code block backgrounds from template styles (``3424569``)
 
 
 Documentation
@@ -50,6 +57,15 @@ Documentation
 * **license:** add maintainer copyright to documentation (``f582f15``)
 * clarify upstream project relationships in the introduction (``a820365``)
 * clarify rubric behavior and current image limitations (``ccdb582``)
+* **changelog:** keep only upstream releases in the legacy archive (``35f6a67``)
+* **changelog:** clarify the origin of legacy release notes (``faab5ca``)
+* rewrite README in Markdown and separate the development guide (``e8bd566``)
+* remove the introduction screenshot (``05b72a4``)
+* streamline quick start and consolidate configuration guidance (``38ca836``)
+* split configuration and development guides into dedicated pages (``aa7df28``)
+* fix the README configuration reference link (``4fc5c32``)
+* replace legacy "Docxbuilder" product name throughout docs (``ec17a29``)
+* add project badges and link to published documentation (``8184231``)
 
 
 Refactoring
@@ -62,6 +78,7 @@ Tests
 ****************************************
 
 * separate regression tests from TestPyPI uploads (``93f5ecd``)
+* **toc:** add TOC field structure and update_fields regression tests (``3f8ebc9``)
 
 
 Build
@@ -73,6 +90,7 @@ Build
 * **release:** build and validate release artifacts with PEP 517 tools (``cf7e0c0``)
 * **metadata:** add maintainer email to package metadata (``88ab3dd``)
 * **docs:** add live documentation preview with sphinx-autobuild (``4a3718f``)
+* **BREAKING CHANGE:** **deps:** require Python 3.11 and support Sphinx 4.2 or later (``ad2a8a4``)
 
 
 CI
@@ -81,11 +99,13 @@ CI
 * add a documented compatibility matrix and update Read the Docs (``8baabc9``)
 * **types:** run reproducible Pyright checks locally and in CI (``7765352``)
 * **package:** verify installed release wheels in CI (``f55c443``)
+* **workflow:** add conditional PyPI publishing for develop and tags (``5b08662``)
+* **docs:** build and deploy Sphinx documentation to GitHub Pages (``2ed6dea``)
 
 
 Maintenance
 ****************************************
 
 * **deps:** remove unused Read the Docs configuration and six dependency (``6ab383e``)
-* **changelog:** manage fork history with git-cliff (``188f5cd``)
+* **changelog:** manage fork history with git-cliff (``5b7c158``)
 
