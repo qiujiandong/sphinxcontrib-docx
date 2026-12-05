@@ -152,6 +152,11 @@ The following settings control the document properties and layout.
   If true, Office Word will ask to update fields in generated documents when the document is opened.
   This is useful when generated documents references some document properties.
   Default: ``False``.
+**docx_hide_section_numbers**
+  If true, omit Sphinx section numbers from headings and table-of-contents
+  entries. Use this when heading styles in your Word template provide their
+  own numbering. Figure and table numbers are preserved.
+  Default: ``False``.
 **docx_table_options**
   A dictionary with table layout options.
   The following options are supported.

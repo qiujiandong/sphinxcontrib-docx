@@ -1322,7 +1322,8 @@ class DocxTranslator(nodes.NodeVisitor):
         elif isinstance(node.parent, nodes.section):
             style = 'Heading %d' % self._section_level
             self._docx.create_style('paragraph', style, 'Heading', False)
-            title_num = self._get_numsec(node.parent['ids'])
+            title_num = (None if self._builder.config.docx_hide_section_numbers
+                         else self._get_numsec(node.parent['ids']))
             indent = None
             right_indent = None
             align = None
@@ -2590,7 +2591,7 @@ class DocxTranslator(nodes.NodeVisitor):
             ref = outline[0]
             assert isinstance(ref, nodes.Element)
             secnum = ref.get('secnumber')
-            if secnum is not None:
+            if secnum is not None and not self._builder.config.docx_hide_section_numbers:
                 text = '.'.join(map(str, secnum)) + ' ' + ref.astext()
             else:
                 text = ref.astext()
