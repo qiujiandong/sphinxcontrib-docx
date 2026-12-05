@@ -59,7 +59,7 @@ The initializer accepts `--project`, `--author`, and `--language` (default: `en`
 It uses the bundled template and refuses to modify a nonempty directory.
 
 For existing projects, language and font settings, and custom templates, see
-[Configurations](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/docs/source/introduction.rst#configurations).
+[Configurations](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/docs/source/configurations.rst).
 
 ## Known limitations
 
