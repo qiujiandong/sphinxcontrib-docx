@@ -5,15 +5,6 @@ Docxbuilder is a builder extension for `Sphinx`_.
 This builder enables to generate a Office OpenXML (OOXML) document with "docx" file extension.
 The generation does not needs Office World.
 
-Python 3.11 or later is required; CI covers Python 3.11 through 3.13.
-Python 3.10 reached end of life on 2026-10-01 and is no longer supported
-(see `Python version status <https://devguide.python.org/versions/>`_).
-
-Sphinx 4.2.0 or later is required. Earlier versions may work, but compatibility
-is not guaranteed. Compatibility CI covers Sphinx 4.2.0, 8.2.3, and 9.2.0,
-in addition to the Sphinx 7.4.7 development baseline. The minimum-version CI job
-uses compatible dependency versions from ``tests/constraints-sphinx42.txt``.
-
 .. note::
 
    The upstream docxbuilder project was developed based on `sphinx-docxbuilder`_.
@@ -26,31 +17,81 @@ uses compatible dependency versions from ``tests/constraints-sphinx42.txt``.
 Getting Started
 ---------------
 
-#. Install sphinxcontrib-docx::
+Python 3.11 or later is recommended. Install the package::
 
-     pip install sphinxcontrib-docx
+   python -m pip install sphinxcontrib-docx
 
-   If you use the math directive in your document, you should install also extra packages::
+For formula conversion, install ``sphinxcontrib-docx[math]``.
 
-     pip install sphinxcontrib-docx[math]
+Create and build a preview project::
 
-#. Add 'sphinxcontrib.docx' to ``extensions`` configuration of ``conf.py``::
+   sphinx-docx-quickstart demo
+   python -m sphinx -b docx demo/source demo/build/docx
 
-     extensions = [
-         ...,
-         'sphinxcontrib.docx',
-         ...
-     ]
+Open ``demo/build/docx/preview.docx`` in Word or another DOCX viewer.
+The sample includes formatted text, lists, a table, and code. Edit
+``demo/source/index.rst`` and repeat the build command to preview your changes.
 
-#. Build the document::
+The initializer accepts ``--project``, ``--author``, and ``--language``
+(default: ``en``). Choose a new or empty target directory. To invoke the
+initializer as a Python module, run::
 
-     make docx # or sphinx-build -b docx path/to/source path/to/output
+   python -m sphinxcontrib.docx.quickstart demo
 
-Usage
------
+Source installation
+~~~~~~~~~~~~~~~~~~~
 
-Docxbuilder defines the below configurations to specify the style file or to
-customize the docx document properties.
+Install the development version from a checkout in a virtual environment::
+
+   git clone --branch develop https://github.com/qiujiandong/sphinxcontrib-docx.git
+   cd sphinxcontrib-docx
+   python -m venv .venv
+   source .venv/bin/activate
+   python -m pip install .
+
+For formula conversion from a checkout, use ``python -m pip install '.[math]'``.
+These commands use a POSIX shell. On Windows, use
+``.venv\Scripts\python.exe`` for Python commands after creating the environment
+and invoke the initializer with ``python -m sphinxcontrib.docx.quickstart``.
+
+Configurations
+--------------
+
+After installation, add DOCX output to an existing Sphinx project by enabling
+the extension in ``conf.py``:
+
+.. code-block:: python
+
+   extensions = ['sphinxcontrib.docx']
+   language = 'zh_CN'
+
+If ``extensions`` already contains other extensions, append
+``'sphinxcontrib.docx'`` to that list. Then build the document::
+
+   python -m sphinx -b docx docs/source build/docx
+
+Replace the source and output paths with those of your Sphinx project.
+By default, the output filename is derived from the Sphinx project name.
+
+To choose the filename and document properties, add to ``conf.py``:
+
+.. code-block:: python
+
+   docx_documents = [
+       ('index', 'manual.docx', {
+           'title': project,
+           'creator': author,
+           'subject': 'Project documentation',
+       }, False),
+   ]
+   docx_pagebreak_before_file = 1
+   docx_table_options = {'row_splittable': False}
+
+The last tuple item controls whether only the root document's toctree is used.
+Set it to ``False`` to include the root document's own content as well.
+``project`` and ``author`` refer to your existing Sphinx configuration values.
+
+The following settings control the document properties and layout.
 
 **language**
   The existing Sphinx language configuration also sets the DOCX default text
@@ -120,6 +161,24 @@ customize the docx document properties.
   Relative path is taken as relative to the directory including ``conf.py``.
   If set to the empty string, default style files is used.
   Default: empty.
+
+  To use a custom template, add to ``conf.py``:
+
+  .. code-block:: python
+
+     docx_style = 'custom_style.docx'
+
+  To start from the bundled template in a source checkout, run from the
+  repository root::
+
+     python create_style_file.py
+
+  Copy ``sphinxcontrib/docx/docx/style.docx`` beside ``conf.py`` and rename the
+  copy to ``custom_style.docx``. Open it in Word and edit its styles. Keep the
+  custom template separate from the generated bundled template. Explicit font
+  choices in custom templates are preserved when setting the document language.
+  See :doc:`customization` for more examples.
+
 **docx_coverpage**
   If true, a cover page is inserted as the first page from the style file.
   If no cover page is found on the style file, no cover page is inserted.
@@ -169,19 +228,6 @@ customize the docx document properties.
   The styles will be applied to characters or tables with the corresponding class names.
   The detail is described on :ref:`user_defined_styles_section`.
   Default:: empty.
-
-These configurations can be added to ``conf.py``::
-
-  docx_documents = [
-      ('index', 'docxbuilder.docx', {
-           'title': 'Docxbuilder documentation',
-           'created': 'author'
-           'subject': 'Sphinx builder extension',
-           'keywords': ['sphinx']
-       }, True),
-  ]
-  docx_style = 'path/to/custom_style.docx'
-  docx_pagebreak_before_section = 1
 
 Notes
 -----

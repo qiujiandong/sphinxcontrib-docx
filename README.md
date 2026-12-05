@@ -27,107 +27,39 @@ Word during the build.
 * Runtime dependencies: Sphinx, lxml, and Pillow.
 
 Graphviz is optional. Documents containing Graphviz directives require the
-system `dot` executable. Normal DOCX generation does not require it.
+system `dot` executable; see the [Graphviz installation downloads](https://graphviz.org/download/).
+Normal DOCX generation does not require it.
 
 ## Installation
 
-To install the current development version from a checkout:
-
 ```bash
-git clone --branch develop https://github.com/qiujiandong/sphinxcontrib-docx.git
-cd sphinxcontrib-docx
-python -m venv .venv
-.venv/bin/python -m pip install .
+python -m pip install sphinxcontrib-docx
 ```
 
 For formula conversion, install the optional dependencies:
 
 ```bash
-.venv/bin/python -m pip install '.[math]'
+python -m pip install 'sphinxcontrib-docx[math]'
 ```
-
-Once a release is available on PyPI, it can be installed with
-`pip install sphinxcontrib-docx` or `pip install 'sphinxcontrib-docx[math]'`.
-
-The commands below use a POSIX shell. On Windows, use
-`.venv\Scripts\python.exe` instead of `.venv/bin/python`.
 
 ## Quick start
 
-Add the extension to your Sphinx project's `conf.py`:
-
-```python
-extensions = ['sphinxcontrib.docx']
-language = 'zh_CN'
-```
-
-Build the document:
+Create a ready-to-build example project:
 
 ```bash
-.venv/bin/python -m sphinx -b docx docs/source build/docx
+sphinx-docx-quickstart demo
+python -m sphinx -b docx demo/source demo/build/docx
 ```
 
-Replace the source and output paths with those of your Sphinx project.
-By default, the output filename is derived from the Sphinx project name.
+Open `demo/build/docx/preview.docx` in Word or another DOCX viewer.
+Edit `demo/source/index.rst` and repeat the build command to preview changes.
+The sample includes formatted text, lists, a table, and code.
 
-To choose the filename and document properties, add:
+The initializer accepts `--project`, `--author`, and `--language` (default: `en`).
+It uses the bundled template and refuses to modify a nonempty directory.
 
-```python
-docx_documents = [
-    ('index', 'manual.docx', {
-        'title': project,
-        'creator': author,
-        'subject': 'Project documentation',
-    }, False),
-]
-docx_pagebreak_before_file = 1
-docx_table_options = {'row_splittable': False}
-```
-
-The last tuple item controls whether only the root document's toctree is used.
-Set it to `False` to include the root document's own content as well.
-
-## Language and fonts
-
-Set `language` in `conf.py` to configure the generated document's default
-text language and theme language. Underscores are normalized for Word:
-`zh_CN` becomes `zh-CN`. A `language` property in `docx_documents` can
-override the language for an individual output document.
-
-The bundled template provides these East Asian theme fonts:
-
-| Language | Headings | Body text |
-| --- | --- | --- |
-| `zh_CN` | SimHei | SimSun |
-| `zh_TW` | PMingLiU | PMingLiU |
-| `ja` | Yu Gothic Medium | Yu Gothic Medium |
-| `ko` | Malgun Gothic | Malgun Gothic |
-
-Latin headings use Arial, body text uses Times New Roman, and code uses
-Consolas. These defaults target Windows Word. Fonts are neither installed nor
-embedded by the builder; other systems may substitute available fonts.
-Explicit font choices in custom templates are preserved.
-
-## Custom templates
-
-Set a template path relative to `conf.py`:
-
-```python
-docx_style = 'custom_style.docx'
-```
-
-To start from the bundled template in a source checkout:
-
-```bash
-.venv/bin/python create_style_file.py
-```
-
-Copy `sphinxcontrib/docx/docx/style.docx` beside `conf.py`, rename the copy,
-and edit its styles in Word. Keep custom templates separate from the generated
-bundled template.
-
-For the complete configuration reference and customization examples, see the
-[documentation source](https://github.com/qiujiandong/sphinxcontrib-docx/tree/develop/docs/source).
+For existing projects, language and font settings, and custom templates, see
+[Configurations](https://github.com/qiujiandong/sphinxcontrib-docx/blob/develop/docs/source/introduction.rst#configurations).
 
 ## Known limitations
 
