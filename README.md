@@ -80,10 +80,15 @@ See the [development guide](https://qiujiandong.github.io/sphinxcontrib-docx/dev
 for environment setup, checks, live documentation preview, template maintenance,
 commit conventions, and release procedures.
 
+## Contributing
+
+Issues and pull requests are welcome! [Open an issue](https://github.com/qiujiandong/sphinxcontrib-docx/issues)
+to report a bug or suggest an improvement. Please target the **`develop` branch**
+when opening a pull request.
+
 ## License and maintenance
 
 MIT License. Original copyright notices and third-party licenses are retained.
 
 * Original author: amedama41.
 * Fork maintainer: Jiandong Qiu <qiujiandong1998@gmail.com>.
-* [Report an issue](https://github.com/qiujiandong/sphinxcontrib-docx/issues).
