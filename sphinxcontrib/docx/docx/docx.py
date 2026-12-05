@@ -2192,8 +2192,8 @@ class DocxComposer: # pylint: disable=too-many-public-methods
             _set_language(element, language)
         if set_update_fields:
             update_fields = get_elements(settings, 'w:updateFields')
-            if update_fields:
-                update_fields[-1].attrib[norm_name('w:val')] = 'true'
-            else:
+            if not update_fields:
                 settings.append(make_element_tree([['w:updateFields']]))
+                update_fields = get_elements(settings, 'w:updateFields')
+            update_fields[-1].attrib[norm_name('w:val')] = 'true'
         return settings
