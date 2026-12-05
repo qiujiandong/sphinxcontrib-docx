@@ -102,3 +102,35 @@ A paragraph separating the code blocks.
                 self.assertEqual(paragraph.xpath('string(w:pPr/w:ind/@w:left)', namespaces=NS), left)
                 if marker == 'LINENO_MARKER':
                     self.assertEqual(paragraph.xpath('string(ancestor::w:tbl[1]/w:tblPr/w:tblInd/@w:w)', namespaces=NS), '720')
+
+    def test_fixed_layout_applies_only_to_explicit_width_tables(self):
+        document = self.build('''.. csv-table::
+   :width: 80%
+   :widths: 20, 80
+   :align: right
+
+   FIXED_TABLE, long cell
+
+.. csv-table::
+   :widths: 20, 80
+
+   AUTO_TABLE, long cell
+
+.. note::
+
+   NOTE_TABLE
+
+.. code-block:: python
+   :linenos:
+
+   print("LINE_TABLE")
+''')
+        for marker in ('FIXED_TABLE', 'AUTO_TABLE', 'NOTE_TABLE', 'LINE_TABLE'):
+            with self.subTest(marker=marker):
+                table = document.xpath('//w:tbl[contains(string(.), $text)]', namespaces=NS, text=marker)[0]
+                layout = table.xpath('string(w:tblPr/w:tblLayout/@w:type)', namespaces=NS)
+                self.assertEqual(layout, 'fixed' if marker == 'FIXED_TABLE' else '')
+                if marker == 'FIXED_TABLE':
+                    widths = [int(value) for value in table.xpath('w:tblGrid/w:gridCol/@w:w', namespaces=NS)]
+                    self.assertAlmostEqual(widths[1] / widths[0], 4, places=2)
+                    self.assertEqual(table.xpath('string(w:tblPr/w:jc/@w:val)', namespaces=NS), 'right')

@@ -731,7 +731,7 @@ def make_omath_run(equation):
 
 def make_table(
         style, width, indent, align, grid_col_list, has_head, has_first_column,
-        properties=None):
+        properties=None, fixed_layout=False):
     look_attrs = {
         'w:noHBand': 'false', 'w:noVBand': 'false',
         'w:lastRow': 'false', 'w:lastColumn': 'false'
@@ -748,6 +748,8 @@ def make_table(
         [['w:tblInd', {'w:w': str(indent), 'w:type': 'dxa'}]],
         [['w:tblLook', look_attrs]],
     ]
+    if fixed_layout:
+        property_tree.insert(-1, [['w:tblLayout', {'w:type': 'fixed'}]])
     if style is not None:
         property_tree.insert(1, [['w:tblStyle', {'w:val': style}]])
     if align is not None:

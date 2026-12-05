@@ -327,7 +327,7 @@ class Table(TableElement):
     def __init__(
             self, table_style, table_width, colsize_list, indent, align,
             keep_next, cant_split_row, set_table_header, rotation_header_height,
-            fit_content):
+            fit_content, fixed_layout=False):
         self._style = table_style
         self._table_width = table_width # (max table width(dax), table width(%))
         self._colspec_list = []
@@ -346,6 +346,7 @@ class Table(TableElement):
         self._set_table_header = set_table_header
         self._rotation_header_height = rotation_header_height
         self._fit_content = fit_content
+        self._fixed_layout = fixed_layout
 
     @property
     def style(self):
@@ -429,7 +430,7 @@ class Table(TableElement):
             self._table_width[1],
             self._indent, self._align,
             (self._table_width[0] * col for col in self._colsize_list),
-            self._head, self._stub > 0)
+            self._head, self._stub > 0, fixed_layout=self._fixed_layout)
         for index, row in enumerate(self._head):
             table.append(self.make_row(index, row, True))
         for index, row in enumerate(self._body):
@@ -979,7 +980,7 @@ class DocxTranslator(nodes.NodeVisitor):
             self, table_style, table_width, colsize_list, is_indent, align=None,
             in_single_page=False, row_splittable=True,
             header_in_all_page=False, rotation_header_height=None,
-            fit_content=False, is_fixed_width=True):
+            fit_content=False, is_fixed_width=True, fixed_layout=False):
         self._append_default_paragraph_style(None)
         table_style_id = self._docx.get_style_id(table_style, 'table')
         indent = self._ctx_stack[-1].indent if is_indent else 0
@@ -996,7 +997,7 @@ class DocxTranslator(nodes.NodeVisitor):
             (max_table_width, table_width),
             colsize_list, indent, align,
             keep_next, not row_splittable, header_in_all_page,
-            rotation_header_height, fit_content)
+            rotation_header_height, fit_content, fixed_layout=fixed_layout)
         self._doc_stack.append(tbl)
         self._append_new_ctx(indent=0, right_indent=0, width=table_width)
         return tbl
@@ -1571,6 +1572,7 @@ class DocxTranslator(nodes.NodeVisitor):
         self._append_table(
             custom_style if custom_style is not None else 'Table',
             table_width, [1.0], True, align, is_fixed_width=is_fixed_width,
+            fixed_layout=is_fixed_width,
             in_single_page=self._get_table_option(
                 classes, 'in-single-page', False),
             row_splittable=self._get_table_option(
