@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 project = 'sphinxcontrib-docx Documentation'
 copyright = '2019, amedama41; 2026, Jiandong Qiu'
 author = 'amedama41'
-release = '0.1.0'
+release = '0.2.0.dev0'
 extensions = [
     'sphinxcontrib.docx',
     'sphinx.ext.autodoc',

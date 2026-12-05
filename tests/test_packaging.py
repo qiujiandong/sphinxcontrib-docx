@@ -26,7 +26,7 @@ class PackagingTests(unittest.TestCase):
             runpy.run_path('setup.py')
         metadata = setup.call_args.kwargs
         self.assertEqual(metadata['name'], 'sphinxcontrib-docx')
-        self.assertEqual(metadata['version'], '0.1.0')
+        self.assertEqual(metadata['version'], '0.2.0.dev0')
         self.assertIn('sphinx-docx-quickstart=sphinxcontrib.docx.quickstart:main',
                       metadata['entry_points']['console_scripts'])
         self.assertEqual(metadata['url'], 'https://github.com/qiujiandong/sphinxcontrib-docx')
