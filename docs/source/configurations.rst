@@ -157,6 +157,12 @@ The following settings control the document properties and layout.
   entries. Use this when heading styles in your Word template provide their
   own numbering. Figure and table numbers are preserved.
   Default: ``False``.
+**docx_hide_subtoctrees**
+  If true, omit tables of contents from included documents while keeping
+  their body content. Tables of contents in each output's ``startdocname``
+  remain visible unless the toctree itself has ``:hidden:``. This also applies
+  when generating multiple DOCX files or using ``toctree_only``.
+  Default: ``False``.
 **docx_table_options**
   A dictionary with table layout options.
   The following options are supported.

@@ -56,3 +56,26 @@ class OutputOptionsTests(unittest.TestCase):
                 texts = [p.xpath('string(w:r[1]/w:t)', namespaces=NS) for p in links]
                 self.assertIn(heading, texts)
                 self.assertIn(section, texts)
+
+    def test_hide_subtoctrees_uses_each_output_root(self):
+        files = {
+            'index.rst': 'Root\n====\n\n.. toctree::\n   :caption: Root contents\n\n   child\n',
+            'child.rst': 'Child\n=====\n\n.. toctree::\n   :caption: Child contents\n\n   grand\n',
+            'grand.rst': 'Grand\n=====\n\n.. toctree::\n   :caption: Grand contents\n\n   leaf\n',
+            'leaf.rst': 'Leaf\n====\n\nLEAF_BODY\n',
+        }
+        for hide in (False, True):
+            for toc_only in (False, True):
+                with self.subTest(hide=hide, toc_only=toc_only):
+                    config = (
+                        f'docx_hide_subtoctrees = {hide!r}\n'
+                        'docx_documents = [("index", "main.docx", {}, False), '
+                        f'("child", "child.docx", {{}}, {toc_only!r})]\n')
+                    documents = self.build(files, config)
+                    for name, root_caption, count in [('main.docx', 'Root contents', 3),
+                                                       ('child.docx', 'Child contents', 2)]:
+                        document = documents[name]
+                        captions = document.xpath('//w:sdtContent/w:p[1]/w:r/w:t/text()', namespaces=NS)
+                        self.assertIn(root_caption, captions)
+                        self.assertEqual(len(captions), 1 if hide else count)
+                        self.assertIn('LEAF_BODY', document.xpath('//w:t/text()', namespaces=NS))

@@ -2218,6 +2218,9 @@ class DocxTranslator(nodes.NodeVisitor):
     def visit_toctree(self, node):
         if node.get('hidden', False):
             return
+        if (self._builder.config.docx_hide_subtoctrees
+                and len(self._docname_stack) > 1):
+            return
         caption = node.get('caption')
         maxdepth = node.get('maxdepth', -1)
         maxlevel = self._section_level + maxdepth if maxdepth > 0 else None
