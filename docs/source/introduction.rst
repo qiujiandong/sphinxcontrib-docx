@@ -7,8 +7,14 @@ Docxbuilder is a builder extension for `Sphinx`_.
 This builder enables to generate a Office OpenXML (OOXML) document with "docx" file extension.
 The generation does not needs Office World.
 
-Python 3.10 or later is required; CI covers Python 3.10 through 3.13.
-Sphinx 7.4.7 or later in the 7.x series is required.
+Python 3.11 or later is required; CI covers Python 3.11 through 3.13.
+Python 3.10 reached end of life on 2026-10-01 and is no longer supported
+(see `Python version status <https://devguide.python.org/versions/>`_).
+
+Sphinx 4.2.0 or later is required. Earlier versions may work, but compatibility
+is not guaranteed. Compatibility CI covers Sphinx 4.2.0, 8.2.3, and 9.2.0,
+in addition to the Sphinx 7.4.7 development baseline. The minimum-version CI job
+uses compatible dependency versions from ``tests/constraints-sphinx42.txt``.
 
 .. note::
 
