@@ -1,0 +1,11 @@
+# Compatible dependencies for the minimum-Sphinx CI job only.
+# Older Sphinx releases do not constrain these newer incompatible dependencies.
+Jinja2<3.1
+setuptools<81
+sphinxcontrib-applehelp==1.0.4
+sphinxcontrib-devhelp==1.0.2
+sphinxcontrib-htmlhelp==2.0.0
+sphinxcontrib-qthelp==1.0.3
+sphinxcontrib-serializinghtml==1.1.5
+sphinxcontrib-jsmath==1.0.1
+alabaster==0.7.12

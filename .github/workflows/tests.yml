@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        python: ['3.10', '3.11', '3.12', '3.13']
+        python: ['3.11', '3.12', '3.13']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,3 +25,28 @@ jobs:
             .venv/release-smoke/bin/python -m pip install "${wheel}[math]"
           done
       - run: .venv/release-smoke/bin/python -I tests/smoke_install.py
+
+  sphinx-compatibility:
+    runs-on: ubuntu-22.04
+    strategy:
+      matrix:
+        include:
+          - python: '3.11'
+            sphinx: '4.2.0'
+            constraints: '-c tests/constraints-sphinx42.txt'
+          - python: '3.13'
+            sphinx: '8.2.3'
+            constraints: ''
+          - python: '3.13'
+            sphinx: '9.2.0'
+            constraints: ''
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m venv .venv
+      - name: Install the package and selected Sphinx version
+        run: .venv/bin/python -m pip install setuptools ".[math]" "Sphinx==${{ matrix.sphinx }}" ${{ matrix.constraints }}
+      - run: make test PYTHON=.venv/bin/python
+      - run: .venv/bin/python -I tests/smoke_install.py

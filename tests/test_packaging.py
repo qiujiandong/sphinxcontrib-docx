@@ -33,7 +33,7 @@ class PackagingTests(unittest.TestCase):
                          {'sphinxcontrib.docx', 'sphinxcontrib.docx.docx'})
         self.assertEqual(metadata['package_data'],
                          {'sphinxcontrib.docx.docx': ['style.docx']})
-        self.assertEqual(metadata['long_description_content_type'], 'text/x-rst')
+        self.assertEqual(metadata['long_description_content_type'], 'text/markdown')
 
     def test_runtime_requirements_match_the_tested_baseline(self):
         from packaging.specifiers import SpecifierSet
@@ -44,9 +44,11 @@ class PackagingTests(unittest.TestCase):
         metadata = setup.call_args.kwargs
         python = SpecifierSet(metadata['python_requires'])
         self.assertNotIn('3.9', python)
-        self.assertIn('3.10', python)
+        self.assertNotIn('3.10', python)
+        self.assertIn('3.11', python)
         sphinx = next(Requirement(value) for value in metadata['install_requires']
                       if Requirement(value).name == 'Sphinx')
-        self.assertIn('7.4.7', sphinx.specifier)
-        self.assertNotIn('8.0', sphinx.specifier)
+        self.assertNotIn('4.1.2', sphinx.specifier)
+        for version in ('4.2.0', '7.4.7', '8.2.3', '9.2.0'):
+            self.assertIn(version, sphinx.specifier)
         self.assertNotIn('Programming Language :: Python :: 2.7', metadata['classifiers'])

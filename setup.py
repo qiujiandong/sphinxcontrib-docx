@@ -10,7 +10,7 @@ class CustomBuild(build_py):
         return super(CustomBuild, self).run()
 
 BASEDIR = os.path.dirname(os.path.abspath(__file__))
-with open(os.path.join(BASEDIR, 'README.rst'), 'r') as f:
+with open(os.path.join(BASEDIR, 'README.md'), 'r', encoding='utf-8') as f:
     LONG_DESCRIPTION = f.read()
 
 setup(
@@ -18,7 +18,7 @@ setup(
     version='0.1.0',
     description='Sphinx docx builder extension',
     long_description=LONG_DESCRIPTION,
-    long_description_content_type='text/x-rst',
+    long_description_content_type='text/markdown',
     license='MIT',
     license_files=['LICENSE', 'sphinxcontrib/docx/docx/LICENSE.python-docx'],
     url='https://github.com/qiujiandong/sphinxcontrib-docx',
@@ -37,21 +37,20 @@ setup(
         'sphinxcontrib.docx.docx',
     ],
     install_requires=[
-        "Sphinx>=7.4.7,<8",
+        "Sphinx>=4.2.0",
         "lxml",
         "pillow",
     ],
     extras_require={
         'math': ['latex2mathml', 'mathml2omml'],
     },
-    python_requires='>=3.10',
+    python_requires='>=3.11',
     package_data={
         'sphinxcontrib.docx.docx': ['style.docx'],
     },
     classifiers=[
         'Framework :: Sphinx :: Extension',
         'Programming Language :: Python :: 3 :: Only',
-        'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
